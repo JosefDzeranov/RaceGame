@@ -132,10 +132,6 @@ namespace Race
 			secondLanesMenu[2] = secondLaneMenu3;
 			secondLanesMenu[3] = secondLaneMenu4;
 			secondLanesMenu[4] = secondLaneMenu5;
-
-			roadTimer.Stop();
-			oncomingCarsTimer.Stop();
-			menuPanel.Show();
 		}
 
 		private void RaceGame_KeyDown(object sender, KeyEventArgs e)
