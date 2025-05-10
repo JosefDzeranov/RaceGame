@@ -76,6 +76,7 @@ namespace Race
 				coin3.Top = -coin3.Height;
 				coin3.Left = random.Next(0, Width - coin3.Width);
 			}
+
 			CollectCoins();
 		}
 
