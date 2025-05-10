@@ -30,83 +30,6 @@ namespace Race
 			InitializeComponent();
 		}
 
-		private void RoadTimer_Tick(object sender, EventArgs e)
-		{
-			scoreLabel.Text = "Score: " + score / 10;
-
-			for (int i = 0; i < firstLanes.Length; ++i)
-			{
-				firstLanes[i].Top += carSpeed;
-
-				if (firstLanes[i].Top >= Height)
-                    firstLanes[i].Top = -firstLanes[i].Height;
-
-                if (carSpeed != 0)
-					score++;
-			}
-
-			for (int i = 0; i < secondLanes.Length; ++i)
-			{
-				secondLanes[i].Top += carSpeed;
-
-				if (secondLanes[i].Top >= Height)
-					secondLanes[i].Top = -secondLanes[i].Height;
-			}
-
-			coin1.Top += carSpeed;
-
-			if (coin1.Top > Height)
-			{
-				coin1.Top = -coin1.Height;
-				coin1.Left = random.Next(0, Width - coin1.Width);
-			}
-
-			coin2.Top += carSpeed;
-
-			if (coin2.Top > Height)
-			{
-				coin2.Top = -coin2.Height;
-				coin2.Left = random.Next(0, Width - coin2.Width);
-			}
-
-			coin3.Top += carSpeed;
-
-			if (coin3.Top > Height)
-			{
-				coin3.Top = -coin3.Height;
-				coin3.Left = random.Next(0, Width - coin3.Width);
-			}
-
-			CollectCoins();
-		}
-
-		private void CollectCoins()
-		{
-			if (mainCar.Bounds.IntersectsWith(coin1.Bounds))
-			{
-				coins++;
-				coinsLabel.Text = "Coins: " + coins;
-				coin1.Top = -coin1.Height;
-				coin1.Left = random.Next(0, 120);
-			}
-
-			if (mainCar.Bounds.IntersectsWith(coin2.Bounds))
-			{
-				coins++;
-				coinsLabel.Text = "Coins: " + coins;
-				coin2.Top = -coin2.Height;
-				coin2.Left = random.Next(120, 240);
-			}
-
-			if (mainCar.Bounds.IntersectsWith(coin3.Bounds))
-			{
-				coins++;
-				coinsLabel.Text = "Coins: " + coins;
-				coin3.Top = -coin3.Height;
-				coin3.Left = random.Next(240, 300);
-			}
-		}
-
 		private void RaceGame_Load(object sender, EventArgs e)
 		{
 			firstLanes[0] = firstLane1;
@@ -134,78 +57,24 @@ namespace Race
 			secondLanesMenu[4] = secondLaneMenu5;
 		}
 
-		private void RaceGame_KeyDown(object sender, KeyEventArgs e)
-		{
-			if (carSpeed != 0)
-			{
-				if (e.KeyCode == Keys.Right)
-				{
-					if (mainCar.Right < 500)
-						mainCar.Left += 9;
-				}
+        private void StartGame()
+        {
+            score = 0;
+            coins = 0;
+            carSpeed = 2;
+            roadTimer.Start();
+            oncomingCarsTimer.Start();
+            oncomingCar1.Top = -oncomingCar1.Height;
+            oncomingCar1.Left = random.Next(0, Width - oncomingCar1.Width);
+            oncomingСar2.Top = -oncomingСar2.Height;
+            oncomingСar2.Left = random.Next(0, Width - oncomingСar2.Width);
+            oncomingCar3.Top = -oncomingCar3.Height;
+            oncomingCar3.Left = random.Next(0, Width - oncomingCar3.Width);
+            pausePanel.Hide();
+            gamePanel.Show();
+            menuPanel.Hide();
+        }
 
-				if (e.KeyCode == Keys.Left)
-				{
-					if (mainCar.Left > 0)
-						mainCar.Left -= 9;
-				}
-			}
-
-			if (e.KeyCode == Keys.Up)
-			{
-				if (carSpeed < 21)
-					carSpeed++;
-			}
-
-			if (e.KeyCode == Keys.Down)
-			{
-				if (carSpeed > 0)
-					carSpeed--;
-			}
-
-			if (e.KeyCode == Keys.Escape)
-			{
-				roadTimer.Enabled = false;
-				oncomingCarsTimer.Enabled = false;
-				pausePanel.Show();
-			}
-		}
-
-		private void OncomingCarsTimer_Tick(object sender, EventArgs e)
-		{
-			oncomingCar1.Top += carSpeed + 4;
-
-			if (oncomingCar1.Top > Height)
-			{
-				oncomingCar1.Top = -oncomingCar1.Height;
-				oncomingCar1.Left = random.Next(0, Width - oncomingCar1.Width);
-			}
-
-			oncomingСar2.Top += carSpeed + 2;
-
-			if (oncomingСar2.Top > Height)
-			{
-				oncomingСar2.Top = -oncomingСar2.Height;
-				oncomingСar2.Left = random.Next(0, Width - oncomingСar2.Width);
-			}
-
-			oncomingCar3.Top += carSpeed + 3;
-
-			if (oncomingCar3.Top > Height)
-			{
-				oncomingCar3.Top = -oncomingCar3.Height;
-				oncomingCar3.Left = random.Next(0, Width - oncomingCar3.Width);
-			}
-
-			if (mainCar.Bounds.IntersectsWith(oncomingCar1.Bounds))
-				GameOver();
-
-			if (mainCar.Bounds.IntersectsWith(oncomingСar2.Bounds))
-				GameOver();
-
-			if (mainCar.Bounds.IntersectsWith(oncomingCar3.Bounds))
-				GameOver();
-		}
 		private void GameOver()
 		{
 			roadTimer.Stop();
@@ -249,24 +118,121 @@ namespace Race
 			oncomingCar3.Top = -oncomingCar3.Height;
 			oncomingCar3.Left = random.Next(0, Width - oncomingCar3.Width);
 		}
-		private void StartGame()
-		{
-			score = 0;
-			coins = 0;
-			carSpeed = 2;
-			roadTimer.Start();
-			oncomingCarsTimer.Start();
-			oncomingCar1.Top = -oncomingCar1.Height;
-			oncomingCar1.Left = random.Next(0, Width - oncomingCar1.Width);
-			oncomingСar2.Top = -oncomingСar2.Height;
-			oncomingСar2.Left = random.Next(0, Width - oncomingСar2.Width);
-			oncomingCar3.Top = -oncomingCar3.Height;
-			oncomingCar3.Left = random.Next(0, Width - oncomingCar3.Width);
-			pausePanel.Hide();
-			gamePanel.Show();
-			menuPanel.Hide();
-		}
-		private void MenuTimer_Tick(object sender, EventArgs e)
+
+        private void CollectCoins()
+        {
+            if (mainCar.Bounds.IntersectsWith(coin1.Bounds))
+            {
+                coins++;
+                coinsLabel.Text = "Coins: " + coins;
+                coin1.Top = -coin1.Height;
+                coin1.Left = random.Next(0, 120);
+            }
+
+            if (mainCar.Bounds.IntersectsWith(coin2.Bounds))
+            {
+                coins++;
+                coinsLabel.Text = "Coins: " + coins;
+                coin2.Top = -coin2.Height;
+                coin2.Left = random.Next(120, 240);
+            }
+
+            if (mainCar.Bounds.IntersectsWith(coin3.Bounds))
+            {
+                coins++;
+                coinsLabel.Text = "Coins: " + coins;
+                coin3.Top = -coin3.Height;
+                coin3.Left = random.Next(240, 300);
+            }
+        }
+
+        private void OncomingCarsTimer_Tick(object sender, EventArgs e)
+        {
+            oncomingCar1.Top += carSpeed + 4;
+
+            if (oncomingCar1.Top > Height)
+            {
+                oncomingCar1.Top = -oncomingCar1.Height;
+                oncomingCar1.Left = random.Next(0, Width - oncomingCar1.Width);
+            }
+
+            oncomingСar2.Top += carSpeed + 2;
+
+            if (oncomingСar2.Top > Height)
+            {
+                oncomingСar2.Top = -oncomingСar2.Height;
+                oncomingСar2.Left = random.Next(0, Width - oncomingСar2.Width);
+            }
+
+            oncomingCar3.Top += carSpeed + 3;
+
+            if (oncomingCar3.Top > Height)
+            {
+                oncomingCar3.Top = -oncomingCar3.Height;
+                oncomingCar3.Left = random.Next(0, Width - oncomingCar3.Width);
+            }
+
+            if (mainCar.Bounds.IntersectsWith(oncomingCar1.Bounds))
+                GameOver();
+
+            if (mainCar.Bounds.IntersectsWith(oncomingСar2.Bounds))
+                GameOver();
+
+            if (mainCar.Bounds.IntersectsWith(oncomingCar3.Bounds))
+                GameOver();
+        }
+
+        private void RoadTimer_Tick(object sender, EventArgs e)
+        {
+            scoreLabel.Text = "Score: " + score / 10;
+
+            for (int i = 0; i < firstLanes.Length; ++i)
+            {
+                firstLanes[i].Top += carSpeed;
+
+                if (firstLanes[i].Top >= Height)
+                    firstLanes[i].Top = -firstLanes[i].Height;
+
+                if (carSpeed != 0)
+                    score++;
+            }
+
+            for (int i = 0; i < secondLanes.Length; ++i)
+            {
+                secondLanes[i].Top += carSpeed;
+
+                if (secondLanes[i].Top >= Height)
+                    secondLanes[i].Top = -secondLanes[i].Height;
+            }
+
+            coin1.Top += carSpeed;
+
+            if (coin1.Top > Height)
+            {
+                coin1.Top = -coin1.Height;
+                coin1.Left = random.Next(0, Width - coin1.Width);
+            }
+
+            coin2.Top += carSpeed;
+
+            if (coin2.Top > Height)
+            {
+                coin2.Top = -coin2.Height;
+                coin2.Left = random.Next(0, Width - coin2.Width);
+            }
+
+            coin3.Top += carSpeed;
+
+            if (coin3.Top > Height)
+            {
+                coin3.Top = -coin3.Height;
+                coin3.Left = random.Next(0, Width - coin3.Width);
+            }
+
+            CollectCoins();
+        }
+
+        private void MenuTimer_Tick(object sender, EventArgs e)
 		{
 			for (int i = 0; i < firstLanesMenu.Length; ++i)
 			{
@@ -346,6 +312,43 @@ namespace Race
 		{
 			this.Close();
 		}
-	}
+
+        private void RaceGame_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (carSpeed != 0)
+            {
+                if (e.KeyCode == Keys.Right)
+                {
+                    if (mainCar.Right < 500)
+                        mainCar.Left += 9;
+                }
+
+                if (e.KeyCode == Keys.Left)
+                {
+                    if (mainCar.Left > 0)
+                        mainCar.Left -= 9;
+                }
+            }
+
+            if (e.KeyCode == Keys.Up)
+            {
+                if (carSpeed < 21)
+                    carSpeed++;
+            }
+
+            if (e.KeyCode == Keys.Down)
+            {
+                if (carSpeed > 0)
+                    carSpeed--;
+            }
+
+            if (e.KeyCode == Keys.Escape)
+            {
+                roadTimer.Enabled = false;
+                oncomingCarsTimer.Enabled = false;
+                pausePanel.Show();
+            }
+        }
+    }
 }
 
