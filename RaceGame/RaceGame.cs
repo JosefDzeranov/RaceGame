@@ -319,14 +319,20 @@ namespace Race
             {
                 if (e.KeyCode == Keys.Right)
                 {
-                    if (mainCar.Right < 500)
+                    if (mainCar.Left <= ClientSize.Width)
                         mainCar.Left += 9;
+
+                    if (ClientSize.Width - mainCar.Left < mainCar.Width / 2)
+                        mainCar.Left = mainCar.Left - ClientSize.Width;
                 }
 
                 if (e.KeyCode == Keys.Left)
                 {
-                    if (mainCar.Left > 0)
+                    if (mainCar.Left >= -mainCar.Width / 2)
                         mainCar.Left -= 9;
+
+                    if (mainCar.Left < -mainCar.Width / 2)
+                        mainCar.Left = ClientSize.Width - mainCar.Width / 2;
                 }
             }
 
