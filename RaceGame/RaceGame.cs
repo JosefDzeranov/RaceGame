@@ -17,6 +17,7 @@ namespace Race
         private int score = 0;
         private int coins = 0;
         private int carSpeed = 2;
+        const int moveStep = 9;
 
         private Label[] firstLanes = new Label[5];
         private Label[] secondLanes = new Label[5];
@@ -320,7 +321,7 @@ namespace Race
                 if (e.KeyCode == Keys.Right)
                 {
                     if (mainCar.Left <= ClientSize.Width)
-                        mainCar.Left += 9;
+                        mainCar.Left += moveStep;
 
                     if (ClientSize.Width - mainCar.Left < mainCar.Width / 2)
                         mainCar.Left = mainCar.Left - ClientSize.Width;
@@ -329,7 +330,7 @@ namespace Race
                 if (e.KeyCode == Keys.Left)
                 {
                     if (mainCar.Left >= -mainCar.Width / 2)
-                        mainCar.Left -= 9;
+                        mainCar.Left -= moveStep;
 
                     if (mainCar.Left < -mainCar.Width / 2)
                         mainCar.Left = ClientSize.Width - mainCar.Width / 2;
