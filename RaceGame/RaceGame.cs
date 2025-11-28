@@ -1,319 +1,313 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Security.AccessControl;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿namespace Race;
 
-namespace Race
+public partial class RaceGame : Form
 {
-	public partial class RaceGame : Form
-	{
-		public RaceGame()
-		{
-			InitializeComponent();
-		}
+    private readonly Label[] _lanesOne = new Label[5];
+    private readonly Label[] _lanesTwo = new Label[5];
+    private readonly Label[] _lanesMenuOne = new Label[5];
+    private readonly Label[] _lanesMenuTwo = new Label[5];
+    private readonly Random _random = new Random();
 
-		Label[] LanesOne = new Label[5];
-		Label[] LanesTwo = new Label[5];
-		Label[] LanesMenuOne = new Label[5];
-		Label[] LanesMenuTwo = new Label[5];
-		Random r = new Random();
-		int score = 0;
-		int coins = 0;
-		int carSpeed = 2;
-		private void timerRoad_Tick(object sender, EventArgs e)
-		{
-			labelScore.Text = "Score: " + score / 10;
-			for (int i = 0; i < LanesOne.Length; ++i)
-			{
-				LanesOne[i].Top += carSpeed;
-				if (LanesOne[i].Top >= Height)
-				{
-					LanesOne[i].Top = -LanesOne[i].Height;
-				}
-				if (carSpeed != 0)
-					score++;
-			}
-			for (int i = 0; i < LanesTwo.Length; ++i)
-			{
-				LanesTwo[i].Top += carSpeed;
-				if (LanesTwo[i].Top >= Height)
-					LanesTwo[i].Top = -LanesTwo[i].Height;
-			}
-			Coin1.Top += carSpeed;
-			if (Coin1.Top > Height)
-			{
-				Coin1.Top = -Coin1.Height;
-				Coin1.Left = r.Next(0, Width - Coin1.Width);
-			}
-			Coin2.Top += carSpeed;
-			if (Coin2.Top > Height)
-			{
-				Coin2.Top = -Coin2.Height;
-				Coin2.Left = r.Next(0, Width - Coin2.Width);
-			}
-			Coin3.Top += carSpeed;
-			if (Coin3.Top > Height)
-			{
-				Coin3.Top = -Coin3.Height;
-				Coin3.Left = r.Next(0, Width - Coin3.Width);
-			}
-			coinsCollect();
-		}
-		void coinsCollect()
-		{
-			if (mainCar.Bounds.IntersectsWith(Coin1.Bounds))
-			{
-				coins++;
-				labelCoins.Text = "Coins: " + coins;
-				Coin1.Top = -Coin1.Height;
-				Coin1.Left = r.Next(0, 120);
-			}
-			if (mainCar.Bounds.IntersectsWith(Coin2.Bounds))
-			{
-				coins++;
-				labelCoins.Text = "Coins: " + coins;
-				Coin2.Top = -Coin2.Height;
-				Coin2.Left = r.Next(120, 240);
-			}
-			if (mainCar.Bounds.IntersectsWith(Coin3.Bounds))
-			{
-				coins++;
-				labelCoins.Text = "Coins: " + coins;
-				Coin3.Top = -Coin3.Height;
-				Coin3.Left = r.Next(240, 300);
-			}
-		}
+    private int _score;
+    private int _coins;
+    private int _carSpeed = 2;
 
-		private void RaceGame_Load(object sender, EventArgs e)
-		{
-			LanesOne[0] = LaneOne1;
-			LanesOne[1] = LaneOne2;
-			LanesOne[2] = LaneOne3;
-			LanesOne[3] = LaneOne4;
-			LanesOne[4] = LaneOne5;
+    public RaceGame()
+    {
+        InitializeComponent();
+    }
 
-			LanesTwo[0] = LaneTwo1;
-			LanesTwo[1] = LaneTwo2;
-			LanesTwo[2] = LaneTwo3;
-			LanesTwo[3] = LaneTwo4;
-			LanesTwo[4] = LaneTwo5;
+    private void TimerRoad_Tick(object sender, EventArgs e)
+    {
+        labelScore.Text = $"Score: {_score / 10}";
 
-			LanesMenuOne[0] = MenuOneLane1;
-			LanesMenuOne[1] = MenuOneLane2;
-			LanesMenuOne[2] = MenuOneLane3;
-			LanesMenuOne[3] = MenuOneLane4;
-			LanesMenuOne[4] = MenuOneLane5;
+        MoveLanes(_lanesOne);
+        MoveLanes(_lanesTwo);
 
-			LanesMenuTwo[0] = MenuTwoLane1;
-			LanesMenuTwo[1] = MenuTwoLane2;
-			LanesMenuTwo[2] = MenuTwoLane3;
-			LanesMenuTwo[3] = MenuTwoLane4;
-			LanesMenuTwo[4] = MenuTwoLane5;
+        if (_carSpeed != 0)
+            _score++;
 
-			timerRoad.Stop();
-			timerTowardCars.Stop();
-			panelMenu.Show();
-		}
+        MoveCoin(Coin1);
+        MoveCoin(Coin2);
+        MoveCoin(Coin3);
 
-		private void RaceGame_KeyDown(object sender, KeyEventArgs e)
-		{
-			if (carSpeed != 0)
-			{
-				if (e.KeyCode == Keys.Right)
-				{
-					//380
-					if (mainCar.Right < 500)
-						mainCar.Left += 9;
-				}
-				if (e.KeyCode == Keys.Left)
-				{
-					if (mainCar.Left > 0)
-						mainCar.Left -= 9;
-				}
-			}
-			if (e.KeyCode == Keys.Up)
-			{
-				if (carSpeed < 21)
-					carSpeed++;
-			}
-			if (e.KeyCode == Keys.Down)
-			{
-				if (carSpeed > 0)
-					carSpeed--;
-			}
-			if (e.KeyCode == Keys.Escape)
-			{
-				timerRoad.Enabled = false;
-				timerTowardCars.Enabled = false;
-				panelPause.Show();
-			}
-		}
+        CollectCoins();
+    }
 
-		private void timerTowardCars_Tick(object sender, EventArgs e)
-		{
-			towardCar1.Top += carSpeed + 4;
-			if (towardCar1.Top > Height)
-			{
-				towardCar1.Top = -towardCar1.Height;
-				towardCar1.Left = r.Next(0, Width - towardCar1.Width);
-			}
+    private void MoveLanes(Label[] lanes)
+    {
+        foreach (var lane in lanes)
+        {
+            lane.Top += _carSpeed;
+            if (lane.Top >= Height)
+            {
+                lane.Top = -lane.Height;
+            }
+        }
+    }
 
-			towardCar2.Top += carSpeed + 2;
-			if (towardCar2.Top > Height)
-			{
-				towardCar2.Top = -towardCar2.Height;
-				towardCar2.Left = r.Next(0, Width - towardCar2.Width);
-			}
+    private void MoveCoin(Control coin)
+    {
+        coin.Top += _carSpeed;
+        if (coin.Top > Height)
+        {
+            coin.Top = -coin.Height;
+            coin.Left = _random.Next(0, Width - coin.Width);
+        }
+    }
 
-			towardCar3.Top += carSpeed + 3;
-			if (towardCar3.Top > Height)
-			{
-				towardCar3.Top = -towardCar3.Height;
-				towardCar3.Left = r.Next(0, Width - towardCar3.Width);
-			}
+    private void CollectCoins()
+    {
+        var coins = new[] { Coin1, Coin2, Coin3 };
+        var coinSections = new[] { (0, 120), (120, 240), (240, 300) };
 
-			if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
-				GameOver();
-			if (mainCar.Bounds.IntersectsWith(towardCar2.Bounds))
-				GameOver();
-			if (mainCar.Bounds.IntersectsWith(towardCar3.Bounds))
-				GameOver();
-		}
-		private void GameOver()
-		{
-			timerRoad.Stop();
-			timerTowardCars.Stop();
-			if (coins < 15)
-			{
-				DialogResult dd = MessageBox.Show("Game Over!", "Приехали!");
-				panelPause.Show();
-				panelMenu.Show();
-			}
-			else
-			{
-				DialogResult dr = MessageBox.Show("Продолжить? (-15 coins)", "Приехали!",
-				MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-				if (dr == DialogResult.Yes)
-					Restart();
-				else if (dr == DialogResult.No)
-				{
-					panelPause.Show();
-					panelMenu.Show();
-				}
-			}
-		}
+        for (int i = 0; i < coins.Length; i++)
+        {
+            if (mainCar.Bounds.IntersectsWith(coins[i].Bounds))
+            {
+                _coins++;
+                labelCoins.Text = $"Coins: {_coins}";
+                coins[i].Top = -coins[i].Height;
+                coins[i].Left = _random.Next(coinSections[i].Item1, coinSections[i].Item2);
+            }
+        }
+    }
 
-		private void Restart()
-		{
-			coins -= 15;
-			labelCoins.Text = "Coins: " + coins;
-			carSpeed = 2;
-			timerRoad.Start();
-			timerTowardCars.Start();
-			towardCar1.Top = -towardCar1.Height;
-			towardCar1.Left = r.Next(0, Width - towardCar1.Width);
-			towardCar2.Top = -towardCar2.Height;
-			towardCar2.Left = r.Next(0, Width - towardCar2.Width);
-			towardCar3.Top = -towardCar3.Height;
-			towardCar3.Left = r.Next(0, Width - towardCar3.Width);
-		}
-		private void StartGame()
-		{
-			score = 0;
-			coins = 0;
-			carSpeed = 2;
-			timerRoad.Start();
-			timerTowardCars.Start();
-			towardCar1.Top = -towardCar1.Height;
-			towardCar1.Left = r.Next(0, Width - towardCar1.Width);
-			towardCar2.Top = -towardCar2.Height;
-			towardCar2.Left = r.Next(0, Width - towardCar2.Width);
-			towardCar3.Top = -towardCar3.Height;
-			towardCar3.Left = r.Next(0, Width - towardCar3.Width);
-			panelPause.Hide();
-			panelGame.Show();
-			panelMenu.Hide();
-		}
-		private void timerMenu_Tick(object sender, EventArgs e)
-		{
-			for (int i = 0; i < LanesMenuOne.Length; ++i)
-			{
-				LanesMenuOne[i].Top += carSpeed;
-				if (LanesMenuOne[i].Top >= Height)
-				{
-					LanesMenuOne[i].Top = -LanesMenuOne[i].Height;
-				}
-			}
-			for (int i = 0; i < LanesMenuTwo.Length; ++i)
-			{
-				LanesMenuTwo[i].Top += carSpeed;
-				if (LanesMenuTwo[i].Top >= Height)
-					LanesMenuTwo[i].Top = -LanesMenuTwo[i].Height;
-			}
-			CarMenu1.Top += 5;
-			if (CarMenu1.Top > Height)
-			{
+    private void RaceGame_Load(object sender, EventArgs e)
+    {
+        _lanesOne[0] = LaneOne1;
+        _lanesOne[1] = LaneOne2;
+        _lanesOne[2] = LaneOne3;
+        _lanesOne[3] = LaneOne4;
+        _lanesOne[4] = LaneOne5;
 
-				CarMenu1.Top = -CarMenu1.Height;
-				CarMenu1.Left = r.Next(0, Width - CarMenu1.Width);
-			}
-			CarMenu2.Top += 3;
-			if (CarMenu2.Top > Height)
-			{
-				CarMenu2.Top = -CarMenu2.Height;
-				CarMenu2.Left = r.Next(0, Width - CarMenu2.Width);
-			}
-			CarMenu3.Top += 4;
-			if (CarMenu3.Top > Height)
-			{
-				CarMenu3.Top = -CarMenu3.Height;
-				CarMenu3.Left = r.Next(0, Width - CarMenu3.Width);
-			}
-		}
+        _lanesTwo[0] = LaneTwo1;
+        _lanesTwo[1] = LaneTwo2;
+        _lanesTwo[2] = LaneTwo3;
+        _lanesTwo[3] = LaneTwo4;
+        _lanesTwo[4] = LaneTwo5;
 
-		private void buttonPause_Click(object sender, EventArgs e)
-		{
+        _lanesMenuOne[0] = MenuOneLane1;
+        _lanesMenuOne[1] = MenuOneLane2;
+        _lanesMenuOne[2] = MenuOneLane3;
+        _lanesMenuOne[3] = MenuOneLane4;
+        _lanesMenuOne[4] = MenuOneLane5;
 
-			timerRoad.Enabled = false;
-			timerTowardCars.Enabled = false;
-			panelPause.Show();
-		}
+        _lanesMenuTwo[0] = MenuTwoLane1;
+        _lanesMenuTwo[1] = MenuTwoLane2;
+        _lanesMenuTwo[2] = MenuTwoLane3;
+        _lanesMenuTwo[3] = MenuTwoLane4;
+        _lanesMenuTwo[4] = MenuTwoLane5;
 
-		private void buttonResume_Click(object sender, EventArgs e)
-		{
-			timerRoad.Enabled = true;
-			timerTowardCars.Enabled = true;
-			panelPause.Hide();
-		}
+        timerRoad.Stop();
+        timerTowardCars.Stop();
+        panelMenu.Show();
+        panelGame.Hide();
+        panelPause.Hide();
+    }
 
-		private void buttonExit_Click(object sender, EventArgs e)
-		{
-			panelMenu.Show();
-		}
+    private void RaceGame_KeyDown(object sender, KeyEventArgs e)
+    {
+        switch (e.KeyCode)
+        {
+            case Keys.Right:
+                mainCar.Left += 9;
+                if (mainCar.Left >= Width)
+                    mainCar.Left = -mainCar.Width;
+                break;
+            case Keys.Left:
+                mainCar.Left -= 9;
+                if (mainCar.Right <= 0)
+                    mainCar.Left = Width;
+                break;
+            case Keys.Up when _carSpeed < 21:
+                _carSpeed++;
+                break;
+            case Keys.Down when _carSpeed > 0:
+                _carSpeed--;
+                break;
+            case Keys.Escape:
+                timerRoad.Stop();
+                timerTowardCars.Stop();
+                panelPause.Show();
+                break;
+        }
+    }
 
-		private void buttonHelp_Click(object sender, EventArgs e)
-		{
-			Help.ShowHelp(this, @"C:\Users\khha4\Race\help.chm", HelpNavigator.TableOfContents);
-		}
+    private void TimerTowardCars_Tick(object sender, EventArgs e)
+    {
+        towardCar1.Top += _carSpeed + 4;
+        if (towardCar1.Top > Height)
+        {
+            towardCar1.Top = -towardCar1.Height;
+            towardCar1.Left = _random.Next(0, Width - towardCar1.Width);
+        }
 
-		private void buttonStart_Click(object sender, EventArgs e)
-		{
-			StartGame();
-			panelGame.Show();
-			panelMenu.Hide();
-		}
+        towardCar2.Top += _carSpeed + 2;
+        if (towardCar2.Top > Height)
+        {
+            towardCar2.Top = -towardCar2.Height;
+            towardCar2.Left = _random.Next(0, Width - towardCar2.Width);
+        }
 
-		private void buttonMenuExit_Click(object sender, EventArgs e)
-		{
-			this.Close();
-		}
-	}
+        towardCar3.Top += _carSpeed + 3;
+        if (towardCar3.Top > Height)
+        {
+            towardCar3.Top = -towardCar3.Height;
+            towardCar3.Left = _random.Next(0, Width - towardCar3.Width);
+        }
+
+        if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds) ||
+            mainCar.Bounds.IntersectsWith(towardCar2.Bounds) ||
+            mainCar.Bounds.IntersectsWith(towardCar3.Bounds))
+        {
+            GameOver();
+        }
+    }
+
+    private void GameOver()
+    {
+        timerRoad.Stop();
+        timerTowardCars.Stop();
+
+        if (_coins < 15)
+        {
+            MessageBox.Show("Game Over!", "Приехали!");
+            panelPause.Show();
+            panelMenu.Show();
+            panelGame.Hide();
+        }
+        else
+        {
+            var result = MessageBox.Show("Продолжить? (-15 coins)", "Приехали!",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+                RestartGame();
+            else
+            {
+                panelPause.Show();
+                panelMenu.Show();
+                panelGame.Hide();
+            }
+        }
+    }
+
+    private void RestartGame()
+    {
+        _coins -= 15;
+        labelCoins.Text = $"Coins: {_coins}";
+        _carSpeed = 2;
+        timerRoad.Start();
+        timerTowardCars.Start();
+        towardCar1.Top = -towardCar1.Height;
+        towardCar1.Left = _random.Next(0, Width - towardCar1.Width);
+        towardCar2.Top = -towardCar2.Height;
+        towardCar2.Left = _random.Next(0, Width - towardCar2.Width);
+        towardCar3.Top = -towardCar3.Height;
+        towardCar3.Left = _random.Next(0, Width - towardCar3.Width);
+    }
+
+    private void StartNewGame()
+    {
+        _score = 0;
+        _coins = 0;
+        _carSpeed = 2;
+        labelScore.Text = "Score: 0";
+        labelCoins.Text = "Coins: 0";
+        timerRoad.Start();
+        timerTowardCars.Start();
+        towardCar1.Top = -towardCar1.Height;
+        towardCar1.Left = _random.Next(0, Width - towardCar1.Width);
+        towardCar2.Top = -towardCar2.Height;
+        towardCar2.Left = _random.Next(0, Width - towardCar2.Width);
+        towardCar3.Top = -towardCar3.Height;
+        towardCar3.Left = _random.Next(0, Width - towardCar3.Width);
+        panelPause.Hide();
+        panelGame.Show();
+        panelMenu.Hide();
+    }
+
+    private void TimerMenu_Tick(object sender, EventArgs e)
+    {
+        foreach (var lane in _lanesMenuOne)
+        {
+            lane.Top += _carSpeed;
+            if (lane.Top >= Height)
+            {
+                lane.Top = -lane.Height;
+            }
+        }
+
+        foreach (var lane in _lanesMenuTwo)
+        {
+            lane.Top += _carSpeed;
+            if (lane.Top >= Height)
+                lane.Top = -lane.Height;
+        }
+
+        CarMenu1.Top += 5;
+        if (CarMenu1.Top > Height)
+        {
+            CarMenu1.Top = -CarMenu1.Height;
+            CarMenu1.Left = _random.Next(0, Width - CarMenu1.Width);
+        }
+
+        CarMenu2.Top += 3;
+        if (CarMenu2.Top > Height)
+        {
+            CarMenu2.Top = -CarMenu2.Height;
+            CarMenu2.Left = _random.Next(0, Width - CarMenu2.Width);
+        }
+
+        CarMenu3.Top += 4;
+        if (CarMenu3.Top > Height)
+        {
+            CarMenu3.Top = -CarMenu3.Height;
+            CarMenu3.Left = _random.Next(0, Width - CarMenu3.Width);
+        }
+    }
+
+    private void ButtonPause_Click(object sender, EventArgs e)
+    {
+        timerRoad.Stop();
+        timerTowardCars.Stop();
+        panelPause.Show();
+    }
+
+    private void ButtonResume_Click(object sender, EventArgs e)
+    {
+        timerRoad.Start();
+        timerTowardCars.Start();
+        panelPause.Hide();
+    }
+
+    private void ButtonExit_Click(object sender, EventArgs e)
+    {
+        panelMenu.Show();
+        panelPause.Hide();
+        panelGame.Hide();
+    }
+
+    private void ButtonHelp_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            Help.ShowHelp(this, @"help.chm", HelpNavigator.TableOfContents);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Файл справки не найден: {ex.Message}");
+        }
+    }
+
+    private void ButtonStart_Click(object sender, EventArgs e)
+    {
+        StartNewGame();
+    }
+
+    private void ButtonMenuExit_Click(object sender, EventArgs e)
+    {
+        Close();
+    }
 }
-
