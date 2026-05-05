@@ -52,29 +52,39 @@
             UpdatePicture(Coin1, carSpeed, 0);
             UpdatePicture(Coin2, carSpeed, 0);
             UpdatePicture(Coin3, carSpeed, 0);
-            CoinsCollect();
+            CollectCoins();
         }
 
-        private void CoinsCollect()
+        private void CollectCoins()
         {
-            if (mainCar.Bounds.IntersectsWith(Coin1.Bounds))
+            if (IsIntersect(Coin1))
             {
                 coins++;
                 labelCoins.Text = "Coins: " + coins;
                 ShowRandomly(Coin1, 0, 120);
             }
-            if (mainCar.Bounds.IntersectsWith(Coin2.Bounds))
+            if (IsIntersect(Coin2))
             {
                 coins++;
                 labelCoins.Text = "Coins: " + coins;
                 ShowRandomly(Coin2, 120, 240);
             }
-            if (mainCar.Bounds.IntersectsWith(Coin3.Bounds))
+
+            if (IsIntersect(Coin3))
             {
                 coins++;
                 labelCoins.Text = "Coins: " + coins;
                 ShowRandomly(Coin3, 240, 300);
             }
+        }
+
+        private bool IsIntersect(PictureBox coin)
+        {
+            if(mainCar.Bounds.IntersectsWith(coin.Bounds))
+            {
+                return true;
+            }
+            return false;
         }
 
         private void RaceGame_KeyDown(object sender, KeyEventArgs e)
@@ -170,7 +180,7 @@
         private void ShowMenu()
         {
             panelMenu.Show();
-            panelPause.Hide();
+            panelPause.Show();
         }
 
         private void HideMenu()
