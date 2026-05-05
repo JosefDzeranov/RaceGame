@@ -28,7 +28,7 @@ namespace Race
             LanesMenuOne = new Label[5] { MenuOneLane1, MenuOneLane2, MenuOneLane3, MenuOneLane4, MenuOneLane5 };
             LanesMenuTwo = new Label[5] { MenuTwoLane1, MenuTwoLane2, MenuTwoLane3, MenuTwoLane4, MenuTwoLane5 };
 
-            UnpausePauseGame();
+            PauseGame();
             panelMenu.Show();
         }
 
@@ -106,7 +106,7 @@ namespace Race
             }
             if (e.KeyCode == Keys.Escape)
             {
-                UnpausePauseGame();
+                PauseGame();
                 panelPause.Show();
             }
         }
@@ -142,7 +142,7 @@ namespace Race
 
         private void GameOver()
         {
-            UnpausePauseGame();
+            PauseGame();
             if (coins <= 15)
             {
                 MessageBox.Show("Game Over!", "Приехали!");
@@ -191,7 +191,7 @@ namespace Race
         private void InitiateStartCondition()
         {
             carSpeed = 2;
-            UnpausePauseGame();
+            ResumeGame();
             ShowRandomly(towardCar1, 0, Width - towardCar1.Width);
             ShowRandomly(towardCar2, 0, Width - towardCar1.Width);
             ShowRandomly(towardCar3, 0, Width - towardCar1.Width);
@@ -236,13 +236,13 @@ namespace Race
 
         private void ButtonPause_Click(object sender, EventArgs e)
         {
-            UnpausePauseGame();
+            PauseGame();
             panelPause.Show();
         }
 
         private void ButtonResume_Click(object sender, EventArgs e)
         {
-            UnpausePauseGame();
+            ResumeGame();
             panelPause.Hide();
         }
 
@@ -251,10 +251,16 @@ namespace Race
             panelMenu.Show();
         }
 
-        private void UnpausePauseGame()
+        private void PauseGame()
         {
-            timerRoad.Enabled = !timerRoad.Enabled;
-            timerTowardCars.Enabled = !timerTowardCars.Enabled;
+            timerRoad.Enabled = false;
+            timerTowardCars.Enabled = false;
+        }
+
+        private void ResumeGame()
+        {
+            timerRoad.Enabled = true;
+            timerTowardCars.Enabled = true;
         }
 
         private void ButtonHelp_Click(object sender, EventArgs e)
