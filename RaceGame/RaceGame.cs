@@ -1,7 +1,4 @@
-﻿using System.Net;
-using System.Runtime.InteropServices;
-
-namespace Race
+﻿namespace Race
 {
     public partial class RaceGame : Form
     {
