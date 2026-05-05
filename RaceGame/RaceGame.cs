@@ -93,13 +93,19 @@
             {
                 if (e.KeyCode == Keys.Right)
                 {
-                    if (mainCar.Right < rightBorder)
+                    if (mainCar.Right < rightBorder+mainCar.Size.Width)
                         mainCar.Left += 25;
+
+                    if (mainCar.Right > rightBorder + mainCar.Size.Width / 2)
+                        mainCar.Left = leftBorder-mainCar.Size.Width/ 2;
                 }
                 if (e.KeyCode == Keys.Left)
                 {
-                    if (mainCar.Left > leftBorder)
+                    if (mainCar.Left > leftBorder-mainCar.Size.Width)
                         mainCar.Left -= 25;
+
+                    if (mainCar.Left < leftBorder - mainCar.Size.Width / 2)
+                        mainCar.Left = rightBorder - mainCar.Size.Width / 2;
                 }
             }
             if (e.KeyCode == Keys.Up)
