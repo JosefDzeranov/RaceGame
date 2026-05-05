@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Net;
+using System.Runtime.InteropServices;
 
 namespace Race
 {
@@ -51,9 +52,9 @@ namespace Race
                 if (LanesTwo[i].Top >= Height)
                     LanesTwo[i].Top = -LanesTwo[i].Height;
             }
-            UpdatePicture(Coin1, carSpeed);
-            UpdatePicture(Coin2, carSpeed);
-            UpdatePicture(Coin3, carSpeed);
+            UpdatePicture(Coin1, carSpeed, 0);
+            UpdatePicture(Coin2, carSpeed, 0);
+            UpdatePicture(Coin3, carSpeed, 0);
             CoinsCollect();
         }
 
@@ -113,9 +114,9 @@ namespace Race
 
         private void TimerTowardCars_Tick(object sender, EventArgs e)
         {
-            UpdatePicture(towardCar1, 4);
-            UpdatePicture(towardCar2, 2);
-            UpdatePicture(towardCar3, 3);
+            UpdatePicture(towardCar1, 4, 0);
+            UpdatePicture(towardCar2, 2, 0);
+            UpdatePicture(towardCar3, 3, 0);
 
             if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
                 GameOver();
@@ -125,9 +126,17 @@ namespace Race
                 GameOver();
         }
 
-        private void UpdatePicture(PictureBox picture, int speedOffset)
+        private void UpdatePicture(PictureBox picture, int speedOffset, int num)
         {
-            picture.Top += carSpeed + speedOffset;
+            if (num == 0)
+            {
+                picture.Top += carSpeed + speedOffset;
+            }
+            else
+            {
+                picture.Top += speedOffset;
+            }
+
             if (picture.Top > Height)
             {
                 ShowRandomly(picture, 0, Width - picture.Width);
@@ -146,7 +155,7 @@ namespace Race
             if (coins <= 15)
             {
                 MessageBox.Show("Game Over!", "Приехали!");
-                ToggleMenu();
+                ShowMenu();
             }
             else
             {
@@ -156,21 +165,21 @@ namespace Race
                     Restart();
                 else if (continuation == DialogResult.No)
                 {
-                    ToggleMenu();
+                    ShowMenu();
                 }
             }
         }
 
-        private void ToggleMenu()
+        private void ShowMenu()
         {
-            if (panelMenu.Visible)
-            {
-                panelPause.Hide();
-                panelMenu.Hide();
-                return;
-            }
-            panelPause.Show();
             panelMenu.Show();
+            panelPause.Hide();
+        }
+
+        private void HideMenu()
+        {
+            panelMenu.Hide();
+            panelPause.Hide();
         }
 
         private void Restart()
@@ -184,7 +193,7 @@ namespace Race
             score = 0;
             coins = 0;
             InitiateStartCondition();
-            ToggleMenu();
+            HideMenu();
             panelGame.Show();
         }
 
@@ -193,46 +202,32 @@ namespace Race
             carSpeed = 2;
             ResumeGame();
             ShowRandomly(towardCar1, 0, Width - towardCar1.Width);
-            ShowRandomly(towardCar2, 0, Width - towardCar1.Width);
-            ShowRandomly(towardCar3, 0, Width - towardCar1.Width);
+            ShowRandomly(towardCar2, 0, Width - towardCar2.Width);
+            ShowRandomly(towardCar3, 0, Width - towardCar3.Width);
         }
         private void TimerMenu_Tick(object sender, EventArgs e)
         {
             for (int i = 0; i < LanesMenuOne.Length; ++i)
             {
-                LanesMenuOne[i].Top += carSpeed;
-                if (LanesMenuOne[i].Top >= Height)
-                {
-                    LanesMenuOne[i].Top = -LanesMenuOne[i].Height;
-                }
+                UpdateLabel(LanesMenuOne[i]);
             }
             for (int i = 0; i < LanesMenuTwo.Length; ++i)
             {
-                LanesMenuTwo[i].Top += carSpeed;
-                if (LanesMenuTwo[i].Top >= Height)
-                    LanesMenuTwo[i].Top = -LanesMenuTwo[i].Height;
+                UpdateLabel(LanesMenuTwo[i]);
             }
-            CarMenu1.Top += 5;
-            if (CarMenu1.Top > Height)
-            {
-                ShowRandomly(CarMenu1, 0, CarMenu1.Width);
-                CarMenu1.Top = -CarMenu1.Height;
-                CarMenu1.Left = random.Next(0, Width - CarMenu1.Width);
-            }
-            CarMenu2.Top += 3;
-            if (CarMenu2.Top > Height)
-            {
-                CarMenu2.Top = -CarMenu2.Height;
-                CarMenu2.Left = random.Next(0, Width - CarMenu2.Width);
-            }
-            CarMenu3.Top += 4;
-            if (CarMenu3.Top > Height)
-            {
-                CarMenu3.Top = -CarMenu3.Height;
-                CarMenu3.Left = random.Next(0, Width - CarMenu3.Width);
-            }
+            UpdatePicture(CarMenu1, 5, 1);
+            UpdatePicture(CarMenu2, 3, 1);
+            UpdatePicture(CarMenu3, 4, 1);
         }
 
+        private void UpdateLabel(Label label)
+        {
+            label.Top += carSpeed;
+            if (label.Top >= Height)
+            {
+                label.Top = -label.Height;
+            }
+        }
 
         private void ButtonPause_Click(object sender, EventArgs e)
         {
@@ -280,8 +275,6 @@ namespace Race
         private void ButtonStart_Click(object sender, EventArgs e)
         {
             StartGame();
-            panelGame.Show();
-            panelMenu.Hide();
         }
 
         private void ButtonMenuExit_Click(object sender, EventArgs e)
