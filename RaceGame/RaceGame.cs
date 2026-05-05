@@ -87,12 +87,12 @@ namespace Race
                 if (e.KeyCode == Keys.Right)
                 {
                     if (mainCar.Right < rightBorder)
-                        mainCar.Left += 20;
+                        mainCar.Left += 25;
                 }
                 if (e.KeyCode == Keys.Left)
                 {
                     if (mainCar.Left > leftBorder)
-                        mainCar.Left -= 20;
+                        mainCar.Left -= 25;
                 }
             }
             if (e.KeyCode == Keys.Up)
