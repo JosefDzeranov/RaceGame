@@ -10,6 +10,8 @@ namespace Race
     {
         public string Name { get; set; }
         public int Score { get; set; }
+        public int Coins { get; set; }
+        public DateTime lastTime { get; set; }
         public User(string name)
         {
             Name = name;
