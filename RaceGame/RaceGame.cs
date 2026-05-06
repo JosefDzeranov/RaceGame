@@ -1,4 +1,5 @@
-﻿namespace Race
+﻿
+namespace Race
 {
     public partial class RaceGame : Form
     {
@@ -12,6 +13,7 @@
         int carSpeed = 2;
         int rightBorder;
         int leftBorder = 0;
+        User user;
 
         public RaceGame()
         {
@@ -167,6 +169,8 @@
             PauseGame();
             if (coins <= 15)
             {
+                user.Score = score;
+                UserResults.SaveUserResult(user);
                 MessageBox.Show("Game Over!", "Приехали!");
                 ShowMenu();
             }
@@ -293,6 +297,7 @@
             }
             else
             {
+                user = new User(nameTextBox.Text);
                 StartGame();
             }
         }
