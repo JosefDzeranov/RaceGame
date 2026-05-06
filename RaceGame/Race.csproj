@@ -23,6 +23,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="Resources\Coin.png" />
     <Resource Include="Resources\mainCar1.png" />
     <Resource Include="Resources\mainCar2.png" />
