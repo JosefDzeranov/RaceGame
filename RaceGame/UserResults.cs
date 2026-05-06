@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
+using Formatting = System.Xml.Formatting;
 
 namespace Race
 {
@@ -28,7 +29,7 @@ namespace Race
 
             private static void Save(List<User> userResult)
             {
-                var jsonData = JsonConvert.SerializeObject(userResult, Formatting.Indented);
+                var jsonData = JsonConvert.SerializeObject(userResult, (Newtonsoft.Json.Formatting)Formatting.Indented);
                 FileSystem.Replace(Path, jsonData);
             }
 
