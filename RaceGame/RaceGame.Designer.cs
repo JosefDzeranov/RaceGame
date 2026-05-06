@@ -82,6 +82,7 @@
             MiddleLane = new Label();
             timerTowardCars = new System.Windows.Forms.Timer(components);
             timerMenu = new System.Windows.Forms.Timer(components);
+            resultButton = new Button();
             panelGame.SuspendLayout();
             panelPause.SuspendLayout();
             panelMenu.SuspendLayout();
@@ -153,6 +154,7 @@
             // panelMenu
             // 
             panelMenu.BackColor = SystemColors.ControlDarkDark;
+            panelMenu.Controls.Add(resultButton);
             panelMenu.Controls.Add(label1);
             panelMenu.Controls.Add(nameTextBox);
             panelMenu.Controls.Add(buttonHelp);
@@ -718,6 +720,17 @@
             timerMenu.Interval = 1;
             timerMenu.Tick += TimerMenu_Tick;
             // 
+            // resultButton
+            // 
+            resultButton.Font = new Font("Microsoft YaHei", 9.75F, FontStyle.Bold, GraphicsUnit.Point);
+            resultButton.Location = new Point(3, 609);
+            resultButton.Name = "resultButton";
+            resultButton.Size = new Size(79, 35);
+            resultButton.TabIndex = 85;
+            resultButton.Text = "Records";
+            resultButton.UseVisualStyleBackColor = true;
+            resultButton.Click += resultButton_Click;
+            // 
             // RaceGame
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -807,5 +820,6 @@
 		private Label label12;
         private Label label1;
         private TextBox nameTextBox;
+        private Button resultButton;
     }
 }

@@ -82,7 +82,7 @@ namespace Race
 
         private bool IsIntersect(PictureBox coin)
         {
-            if(mainCar.Bounds.IntersectsWith(coin.Bounds))
+            if (mainCar.Bounds.IntersectsWith(coin.Bounds))
             {
                 return true;
             }
@@ -95,15 +95,15 @@ namespace Race
             {
                 if (e.KeyCode == Keys.Right)
                 {
-                    if (mainCar.Right < rightBorder+mainCar.Size.Width)
+                    if (mainCar.Right < rightBorder + mainCar.Size.Width)
                         mainCar.Left += 25;
 
                     if (mainCar.Right > rightBorder + mainCar.Size.Width / 2)
-                        mainCar.Left = leftBorder-mainCar.Size.Width/ 2;
+                        mainCar.Left = leftBorder - mainCar.Size.Width / 2;
                 }
                 if (e.KeyCode == Keys.Left)
                 {
-                    if (mainCar.Left > leftBorder-mainCar.Size.Width)
+                    if (mainCar.Left > leftBorder - mainCar.Size.Width)
                         mainCar.Left -= 25;
 
                     if (mainCar.Left < leftBorder - mainCar.Size.Width / 2)
@@ -313,6 +313,11 @@ namespace Race
         private void ButtonMenuExit_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void resultButton_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
