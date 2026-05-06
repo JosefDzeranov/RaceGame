@@ -169,8 +169,7 @@ namespace Race
             PauseGame();
             if (coins <= 15)
             {
-                user.Score = score;
-                UserResults.SaveUserResult(user);
+                RecordUser();
                 MessageBox.Show("Game Over!", "Приехали!");
                 ShowMenu();
             }
@@ -183,8 +182,17 @@ namespace Race
                 else if (continuation == DialogResult.No)
                 {
                     ShowMenu();
+                    RecordUser();
                 }
             }
+        }
+
+        private void RecordUser()
+        {
+            user.Score = score;
+            user.Coins = coins;
+            user.lastTime = DateTime.Now;
+            UserResults.SaveUserResult(user);
         }
 
         private void ShowMenu()
