@@ -1,4 +1,7 @@
 ﻿
+using System.Media;
+using System.Reflection;
+
 namespace Race
 {
     public partial class RaceGame : Form
@@ -14,7 +17,8 @@ namespace Race
         int rightBorder;
         int leftBorder = 0;
         User user;
-
+        private SoundPlayer _menuMusic;
+        private SoundPlayer _backGroundMusic;
         public RaceGame()
         {
             InitializeComponent();
@@ -28,8 +32,22 @@ namespace Race
             LanesMenuOne = new Label[5] { MenuOneLane1, MenuOneLane2, MenuOneLane3, MenuOneLane4, MenuOneLane5 };
             LanesMenuTwo = new Label[5] { MenuTwoLane1, MenuTwoLane2, MenuTwoLane3, MenuTwoLane4, MenuTwoLane5 };
 
+            string musicPath = Path.Combine(Application.StartupPath, "Resources", "get-low.wav");
+            _menuMusic = new SoundPlayer(musicPath);
+            string music2Path = Path.Combine(Application.StartupPath, "Resources", "taxi.wav");
+            _backGroundMusic = new SoundPlayer(music2Path);
             PauseGame();
             panelMenu.Show();
+            menuMusicOn();
+        }
+
+        private void menuMusicOn()
+        {
+            _menuMusic.PlayLooping();
+        }
+        private void backGroundMusicOn()
+        {
+            _backGroundMusic.PlayLooping();
         }
 
         private void TimerRoad_Tick(object sender, EventArgs e)
@@ -198,12 +216,14 @@ namespace Race
         private void ShowMenu()
         {
             panelMenu.Show();
+            _menuMusic.PlayLooping();
             panelPause.Show();
         }
 
         private void HideMenu()
         {
             panelMenu.Hide();
+            _menuMusic.Stop();
             panelPause.Hide();
         }
 
@@ -220,6 +240,7 @@ namespace Race
             InitiateStartCondition();
             HideMenu();
             panelGame.Show();
+            backGroundMusicOn();
         }
 
         private void InitiateStartCondition()

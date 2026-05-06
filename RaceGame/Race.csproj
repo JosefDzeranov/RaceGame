@@ -2,24 +2,41 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net6.0-windows</TargetFramework>
+    <TargetFramework>net9.0-windows7.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="audio\**" />
+    <EmbeddedResource Remove="audio\**" />
+    <None Remove="audio\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Resources\Coin.png" />
+    <None Remove="Resources\get-low.wav" />
     <None Remove="Resources\mainCar1.png" />
     <None Remove="Resources\mainCar2.png" />
     <None Remove="Resources\mainCar3.png" />
     <None Remove="Resources\mainCar4.png" />
     <None Remove="Resources\RacingFlag.png" />
+    <None Remove="Resources\taxi.wav" />
     <None Remove="Resources\towardsCar1.png" />
     <None Remove="Resources\towardsCar2.png" />
     <None Remove="Resources\towardsCar3.png" />
     <None Remove="Resources\towardsCar4.png" />
     <None Remove="Resources\towardsCar5.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\get-low.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\taxi.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
