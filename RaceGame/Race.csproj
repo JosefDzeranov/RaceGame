@@ -22,6 +22,7 @@
     <None Remove="Resources\mainCar3.png" />
     <None Remove="Resources\mainCar4.png" />
     <None Remove="Resources\RacingFlag.png" />
+    <None Remove="Resources\run.wav" />
     <None Remove="Resources\taxi.wav" />
     <None Remove="Resources\towardsCar1.png" />
     <None Remove="Resources\towardsCar2.png" />
@@ -32,6 +33,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\get-low.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\run.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\taxi.wav">

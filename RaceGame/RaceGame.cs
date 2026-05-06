@@ -1,6 +1,5 @@
 ﻿
 using System.Media;
-using System.Reflection;
 
 namespace Race
 {
@@ -19,6 +18,8 @@ namespace Race
         User user;
         private SoundPlayer _menuMusic;
         private SoundPlayer _backGroundMusic;
+        private SoundPlayer _crushMusic;
+        private SoundPlayer _coinMusic;
         public RaceGame()
         {
             InitializeComponent();
@@ -36,6 +37,8 @@ namespace Race
             _menuMusic = new SoundPlayer(musicPath);
             string music2Path = Path.Combine(Application.StartupPath, "Resources", "taxi.wav");
             _backGroundMusic = new SoundPlayer(music2Path);
+            string music3Path = Path.Combine(Application.StartupPath, "Resources", "run.wav");
+            _crushMusic = new SoundPlayer(music3Path);
             PauseGame();
             panelMenu.Show();
             menuMusicOn();
@@ -152,11 +155,20 @@ namespace Race
             UpdatePicture(towardCar3, 3, 0);
 
             if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
+            {
+                _crushMusic.Play();
                 GameOver();
+            }
             if (mainCar.Bounds.IntersectsWith(towardCar2.Bounds))
+            {
+                _crushMusic.Play();
                 GameOver();
+            }
             if (mainCar.Bounds.IntersectsWith(towardCar3.Bounds))
+            {
+                _crushMusic.Play();
                 GameOver();
+            }
         }
 
         private void UpdatePicture(PictureBox picture, int speedOffset, int num)
