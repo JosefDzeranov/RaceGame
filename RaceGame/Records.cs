@@ -17,9 +17,13 @@ namespace Race
             InitializeComponent();
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void Records_Load(object sender, EventArgs e)
         {
-
+            var data = UserResults.GetUserResults();
+            foreach (var item in data)
+            {
+                resultsdataGridView.Rows.Add(item.Name, item.Score, item.Coins, item.lastTime);
+            }
         }
     }
 }

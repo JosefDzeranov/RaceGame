@@ -317,7 +317,8 @@ namespace Race
 
         private void resultButton_Click(object sender, EventArgs e)
         {
-
+            var resultWindow = new Records();
+            resultWindow.ShowDialog();
         }
     }
 }
