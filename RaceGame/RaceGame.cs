@@ -287,7 +287,14 @@
 
         private void ButtonStart_Click(object sender, EventArgs e)
         {
-            StartGame();
+            if (nameTextBox.Text == string.Empty)
+            {
+                MessageBox.Show("Сначала введите имя");
+            }
+            else
+            {
+                StartGame();
+            }
         }
 
         private void ButtonMenuExit_Click(object sender, EventArgs e)
