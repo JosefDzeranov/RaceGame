@@ -40,16 +40,16 @@
 			CarMenu1 = new PictureBox();
 			CarMenu3 = new PictureBox();
 			CarMenu2 = new PictureBox();
-			MenuTwoLane5 = new Label();
-			MenuTwoLane4 = new Label();
-			MenuTwoLane3 = new Label();
-			MenuTwoLane2 = new Label();
-			MenuTwoLane1 = new Label();
-			MenuOneLane5 = new Label();
-			MenuOneLane4 = new Label();
-			MenuOneLane3 = new Label();
-			MenuOneLane2 = new Label();
-			MenuOneLane1 = new Label();
+			MenuRightLine5 = new Label();
+			MenuRightLine4 = new Label();
+			MenuRightLine3 = new Label();
+			MenuRightLine2 = new Label();
+			MenuRightLine1 = new Label();
+			MenuLeftLine5 = new Label();
+			MenuLeftLine4 = new Label();
+			MenuLeftLine3 = new Label();
+			MenuLeftLine2 = new Label();
+			MenuLeftLine1 = new Label();
 			label12 = new Label();
 			panelPause = new Panel();
 			buttonExit = new Button();
@@ -67,16 +67,16 @@
 			Coin1 = new PictureBox();
 			buttonPause = new Button();
 			mainCar = new PictureBox();
-			LaneTwo5 = new Label();
-			LaneTwo4 = new Label();
-			LaneTwo3 = new Label();
-			LaneTwo2 = new Label();
-			LaneTwo1 = new Label();
-			LaneOne5 = new Label();
-			LaneOne4 = new Label();
-			LaneOne3 = new Label();
-			LaneOne2 = new Label();
-			LaneOne1 = new Label();
+			GameRightLine5 = new Label();
+			GameRightLine4 = new Label();
+			GameRightLine3 = new Label();
+			GameRightLine2 = new Label();
+			GameRightLine1 = new Label();
+			GameLeftLine5 = new Label();
+			GameLeftLine4 = new Label();
+			GameLeftLine3 = new Label();
+			GameLeftLine2 = new Label();
+			GameLeftLine1 = new Label();
 			MiddleLane = new Label();
 			timerTowardCars = new System.Windows.Forms.Timer(components);
 			timerMenu = new System.Windows.Forms.Timer(components);
@@ -117,16 +117,16 @@
 			panelGame.Controls.Add(Coin1);
 			panelGame.Controls.Add(buttonPause);
 			panelGame.Controls.Add(mainCar);
-			panelGame.Controls.Add(LaneTwo5);
-			panelGame.Controls.Add(LaneTwo4);
-			panelGame.Controls.Add(LaneTwo3);
-			panelGame.Controls.Add(LaneTwo2);
-			panelGame.Controls.Add(LaneTwo1);
-			panelGame.Controls.Add(LaneOne5);
-			panelGame.Controls.Add(LaneOne4);
-			panelGame.Controls.Add(LaneOne3);
-			panelGame.Controls.Add(LaneOne2);
-			panelGame.Controls.Add(LaneOne1);
+			panelGame.Controls.Add(GameRightLine5);
+			panelGame.Controls.Add(GameRightLine4);
+			panelGame.Controls.Add(GameRightLine3);
+			panelGame.Controls.Add(GameRightLine2);
+			panelGame.Controls.Add(GameRightLine1);
+			panelGame.Controls.Add(GameLeftLine5);
+			panelGame.Controls.Add(GameLeftLine4);
+			panelGame.Controls.Add(GameLeftLine3);
+			panelGame.Controls.Add(GameLeftLine2);
+			panelGame.Controls.Add(GameLeftLine1);
 			panelGame.Controls.Add(MiddleLane);
 			panelGame.Location = new Point(0, 0);
 			panelGame.Margin = new Padding(4, 5, 4, 5);
@@ -144,16 +144,16 @@
 			panelMenu.Controls.Add(CarMenu1);
 			panelMenu.Controls.Add(CarMenu3);
 			panelMenu.Controls.Add(CarMenu2);
-			panelMenu.Controls.Add(MenuTwoLane5);
-			panelMenu.Controls.Add(MenuTwoLane4);
-			panelMenu.Controls.Add(MenuTwoLane3);
-			panelMenu.Controls.Add(MenuTwoLane2);
-			panelMenu.Controls.Add(MenuTwoLane1);
-			panelMenu.Controls.Add(MenuOneLane5);
-			panelMenu.Controls.Add(MenuOneLane4);
-			panelMenu.Controls.Add(MenuOneLane3);
-			panelMenu.Controls.Add(MenuOneLane2);
-			panelMenu.Controls.Add(MenuOneLane1);
+			panelMenu.Controls.Add(MenuRightLine5);
+			panelMenu.Controls.Add(MenuRightLine4);
+			panelMenu.Controls.Add(MenuRightLine3);
+			panelMenu.Controls.Add(MenuRightLine2);
+			panelMenu.Controls.Add(MenuRightLine1);
+			panelMenu.Controls.Add(MenuLeftLine5);
+			panelMenu.Controls.Add(MenuLeftLine4);
+			panelMenu.Controls.Add(MenuLeftLine3);
+			panelMenu.Controls.Add(MenuLeftLine2);
+			panelMenu.Controls.Add(MenuLeftLine1);
 			panelMenu.Controls.Add(label12);
 			panelMenu.Location = new Point(0, 0);
 			panelMenu.Margin = new Padding(4, 5, 4, 5);
@@ -248,113 +248,113 @@
 			// 
 			// MenuTwoLane5
 			// 
-			MenuTwoLane5.BackColor = Color.White;
-			MenuTwoLane5.ForeColor = SystemColors.Control;
-			MenuTwoLane5.Location = new Point(385, 797);
-			MenuTwoLane5.Margin = new Padding(4, 0, 4, 0);
-			MenuTwoLane5.Name = "MenuTwoLane5";
-			MenuTwoLane5.Size = new Size(20, 138);
-			MenuTwoLane5.TabIndex = 78;
-			MenuTwoLane5.TextAlign = ContentAlignment.TopCenter;
+			MenuRightLine5.BackColor = Color.White;
+			MenuRightLine5.ForeColor = SystemColors.Control;
+			MenuRightLine5.Location = new Point(385, 797);
+			MenuRightLine5.Margin = new Padding(4, 0, 4, 0);
+			MenuRightLine5.Name = "MenuRightLine5";
+			MenuRightLine5.Size = new Size(20, 138);
+			MenuRightLine5.TabIndex = 78;
+			MenuRightLine5.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuTwoLane4
 			// 
-			MenuTwoLane4.BackColor = Color.White;
-			MenuTwoLane4.ForeColor = SystemColors.Control;
-			MenuTwoLane4.Location = new Point(385, 582);
-			MenuTwoLane4.Margin = new Padding(4, 0, 4, 0);
-			MenuTwoLane4.Name = "MenuTwoLane4";
-			MenuTwoLane4.Size = new Size(20, 138);
-			MenuTwoLane4.TabIndex = 77;
-			MenuTwoLane4.TextAlign = ContentAlignment.TopCenter;
+			MenuRightLine4.BackColor = Color.White;
+			MenuRightLine4.ForeColor = SystemColors.Control;
+			MenuRightLine4.Location = new Point(385, 582);
+			MenuRightLine4.Margin = new Padding(4, 0, 4, 0);
+			MenuRightLine4.Name = "MenuRightLine4";
+			MenuRightLine4.Size = new Size(20, 138);
+			MenuRightLine4.TabIndex = 77;
+			MenuRightLine4.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuTwoLane3
 			// 
-			MenuTwoLane3.BackColor = Color.White;
-			MenuTwoLane3.ForeColor = SystemColors.Control;
-			MenuTwoLane3.Location = new Point(385, 366);
-			MenuTwoLane3.Margin = new Padding(4, 0, 4, 0);
-			MenuTwoLane3.Name = "MenuTwoLane3";
-			MenuTwoLane3.Size = new Size(20, 138);
-			MenuTwoLane3.TabIndex = 76;
-			MenuTwoLane3.TextAlign = ContentAlignment.TopCenter;
+			MenuRightLine3.BackColor = Color.White;
+			MenuRightLine3.ForeColor = SystemColors.Control;
+			MenuRightLine3.Location = new Point(385, 366);
+			MenuRightLine3.Margin = new Padding(4, 0, 4, 0);
+			MenuRightLine3.Name = "MenuRightLine3";
+			MenuRightLine3.Size = new Size(20, 138);
+			MenuRightLine3.TabIndex = 76;
+			MenuRightLine3.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuTwoLane2
 			// 
-			MenuTwoLane2.BackColor = Color.White;
-			MenuTwoLane2.ForeColor = SystemColors.Control;
-			MenuTwoLane2.Location = new Point(385, 151);
-			MenuTwoLane2.Margin = new Padding(4, 0, 4, 0);
-			MenuTwoLane2.Name = "MenuTwoLane2";
-			MenuTwoLane2.Size = new Size(20, 138);
-			MenuTwoLane2.TabIndex = 75;
-			MenuTwoLane2.TextAlign = ContentAlignment.TopCenter;
+			MenuRightLine2.BackColor = Color.White;
+			MenuRightLine2.ForeColor = SystemColors.Control;
+			MenuRightLine2.Location = new Point(385, 151);
+			MenuRightLine2.Margin = new Padding(4, 0, 4, 0);
+			MenuRightLine2.Name = "MenuRightLine2";
+			MenuRightLine2.Size = new Size(20, 138);
+			MenuRightLine2.TabIndex = 75;
+			MenuRightLine2.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuTwoLane1
 			// 
-			MenuTwoLane1.BackColor = Color.White;
-			MenuTwoLane1.ForeColor = SystemColors.Control;
-			MenuTwoLane1.Location = new Point(385, -65);
-			MenuTwoLane1.Margin = new Padding(4, 0, 4, 0);
-			MenuTwoLane1.Name = "MenuTwoLane1";
-			MenuTwoLane1.Size = new Size(20, 138);
-			MenuTwoLane1.TabIndex = 74;
-			MenuTwoLane1.TextAlign = ContentAlignment.TopCenter;
+			MenuRightLine1.BackColor = Color.White;
+			MenuRightLine1.ForeColor = SystemColors.Control;
+			MenuRightLine1.Location = new Point(385, -65);
+			MenuRightLine1.Margin = new Padding(4, 0, 4, 0);
+			MenuRightLine1.Name = "MenuRightLine1";
+			MenuRightLine1.Size = new Size(20, 138);
+			MenuRightLine1.TabIndex = 74;
+			MenuRightLine1.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuOneLane5
 			// 
-			MenuOneLane5.BackColor = Color.White;
-			MenuOneLane5.ForeColor = SystemColors.Control;
-			MenuOneLane5.Location = new Point(119, 797);
-			MenuOneLane5.Margin = new Padding(4, 0, 4, 0);
-			MenuOneLane5.Name = "MenuOneLane5";
-			MenuOneLane5.Size = new Size(20, 138);
-			MenuOneLane5.TabIndex = 73;
-			MenuOneLane5.TextAlign = ContentAlignment.TopCenter;
+			MenuLeftLine5.BackColor = Color.White;
+			MenuLeftLine5.ForeColor = SystemColors.Control;
+			MenuLeftLine5.Location = new Point(119, 797);
+			MenuLeftLine5.Margin = new Padding(4, 0, 4, 0);
+			MenuLeftLine5.Name = "MenuLeftLine5";
+			MenuLeftLine5.Size = new Size(20, 138);
+			MenuLeftLine5.TabIndex = 73;
+			MenuLeftLine5.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuOneLane4
 			// 
-			MenuOneLane4.BackColor = Color.White;
-			MenuOneLane4.ForeColor = SystemColors.Control;
-			MenuOneLane4.Location = new Point(119, 582);
-			MenuOneLane4.Margin = new Padding(4, 0, 4, 0);
-			MenuOneLane4.Name = "MenuOneLane4";
-			MenuOneLane4.Size = new Size(20, 138);
-			MenuOneLane4.TabIndex = 72;
-			MenuOneLane4.TextAlign = ContentAlignment.TopCenter;
+			MenuLeftLine4.BackColor = Color.White;
+			MenuLeftLine4.ForeColor = SystemColors.Control;
+			MenuLeftLine4.Location = new Point(119, 582);
+			MenuLeftLine4.Margin = new Padding(4, 0, 4, 0);
+			MenuLeftLine4.Name = "MenuLeftLine4";
+			MenuLeftLine4.Size = new Size(20, 138);
+			MenuLeftLine4.TabIndex = 72;
+			MenuLeftLine4.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuOneLane3
 			// 
-			MenuOneLane3.BackColor = Color.White;
-			MenuOneLane3.ForeColor = SystemColors.Control;
-			MenuOneLane3.Location = new Point(119, 366);
-			MenuOneLane3.Margin = new Padding(4, 0, 4, 0);
-			MenuOneLane3.Name = "MenuOneLane3";
-			MenuOneLane3.Size = new Size(20, 138);
-			MenuOneLane3.TabIndex = 71;
-			MenuOneLane3.TextAlign = ContentAlignment.TopCenter;
+			MenuLeftLine3.BackColor = Color.White;
+			MenuLeftLine3.ForeColor = SystemColors.Control;
+			MenuLeftLine3.Location = new Point(119, 366);
+			MenuLeftLine3.Margin = new Padding(4, 0, 4, 0);
+			MenuLeftLine3.Name = "MenuLeftLine3";
+			MenuLeftLine3.Size = new Size(20, 138);
+			MenuLeftLine3.TabIndex = 71;
+			MenuLeftLine3.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuOneLane2
 			// 
-			MenuOneLane2.BackColor = Color.White;
-			MenuOneLane2.ForeColor = SystemColors.Control;
-			MenuOneLane2.Location = new Point(119, 151);
-			MenuOneLane2.Margin = new Padding(4, 0, 4, 0);
-			MenuOneLane2.Name = "MenuOneLane2";
-			MenuOneLane2.Size = new Size(20, 138);
-			MenuOneLane2.TabIndex = 70;
-			MenuOneLane2.TextAlign = ContentAlignment.TopCenter;
+			MenuLeftLine2.BackColor = Color.White;
+			MenuLeftLine2.ForeColor = SystemColors.Control;
+			MenuLeftLine2.Location = new Point(119, 151);
+			MenuLeftLine2.Margin = new Padding(4, 0, 4, 0);
+			MenuLeftLine2.Name = "MenuLeftLine2";
+			MenuLeftLine2.Size = new Size(20, 138);
+			MenuLeftLine2.TabIndex = 70;
+			MenuLeftLine2.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MenuOneLane1
 			// 
-			MenuOneLane1.BackColor = Color.White;
-			MenuOneLane1.ForeColor = SystemColors.Control;
-			MenuOneLane1.Location = new Point(119, -65);
-			MenuOneLane1.Margin = new Padding(4, 0, 4, 0);
-			MenuOneLane1.Name = "MenuOneLane1";
-			MenuOneLane1.Size = new Size(20, 138);
-			MenuOneLane1.TabIndex = 69;
-			MenuOneLane1.TextAlign = ContentAlignment.TopCenter;
+			MenuLeftLine1.BackColor = Color.White;
+			MenuLeftLine1.ForeColor = SystemColors.Control;
+			MenuLeftLine1.Location = new Point(119, -65);
+			MenuLeftLine1.Margin = new Padding(4, 0, 4, 0);
+			MenuLeftLine1.Name = "MenuLeftLine1";
+			MenuLeftLine1.Size = new Size(20, 138);
+			MenuLeftLine1.TabIndex = 69;
+			MenuLeftLine1.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// label12
 			// 
@@ -565,113 +565,113 @@
 			// 
 			// LaneTwo5
 			// 
-			LaneTwo5.BackColor = Color.White;
-			LaneTwo5.ForeColor = SystemColors.Control;
-			LaneTwo5.Location = new Point(385, 812);
-			LaneTwo5.Margin = new Padding(4, 0, 4, 0);
-			LaneTwo5.Name = "LaneTwo5";
-			LaneTwo5.Size = new Size(20, 138);
-			LaneTwo5.TabIndex = 43;
-			LaneTwo5.TextAlign = ContentAlignment.TopCenter;
+			GameRightLine5.BackColor = Color.White;
+			GameRightLine5.ForeColor = SystemColors.Control;
+			GameRightLine5.Location = new Point(385, 812);
+			GameRightLine5.Margin = new Padding(4, 0, 4, 0);
+			GameRightLine5.Name = "GameRightLine5";
+			GameRightLine5.Size = new Size(20, 138);
+			GameRightLine5.TabIndex = 43;
+			GameRightLine5.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneTwo4
 			// 
-			LaneTwo4.BackColor = Color.White;
-			LaneTwo4.ForeColor = SystemColors.Control;
-			LaneTwo4.Location = new Point(385, 596);
-			LaneTwo4.Margin = new Padding(4, 0, 4, 0);
-			LaneTwo4.Name = "LaneTwo4";
-			LaneTwo4.Size = new Size(20, 138);
-			LaneTwo4.TabIndex = 42;
-			LaneTwo4.TextAlign = ContentAlignment.TopCenter;
+			GameRightLine4.BackColor = Color.White;
+			GameRightLine4.ForeColor = SystemColors.Control;
+			GameRightLine4.Location = new Point(385, 596);
+			GameRightLine4.Margin = new Padding(4, 0, 4, 0);
+			GameRightLine4.Name = "GameRightLine4";
+			GameRightLine4.Size = new Size(20, 138);
+			GameRightLine4.TabIndex = 42;
+			GameRightLine4.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneTwo3
 			// 
-			LaneTwo3.BackColor = Color.White;
-			LaneTwo3.ForeColor = SystemColors.Control;
-			LaneTwo3.Location = new Point(385, 382);
-			LaneTwo3.Margin = new Padding(4, 0, 4, 0);
-			LaneTwo3.Name = "LaneTwo3";
-			LaneTwo3.Size = new Size(20, 138);
-			LaneTwo3.TabIndex = 41;
-			LaneTwo3.TextAlign = ContentAlignment.TopCenter;
+			GameRightLine3.BackColor = Color.White;
+			GameRightLine3.ForeColor = SystemColors.Control;
+			GameRightLine3.Location = new Point(385, 382);
+			GameRightLine3.Margin = new Padding(4, 0, 4, 0);
+			GameRightLine3.Name = "GameRightLine3";
+			GameRightLine3.Size = new Size(20, 138);
+			GameRightLine3.TabIndex = 41;
+			GameRightLine3.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneTwo2
 			// 
-			LaneTwo2.BackColor = Color.White;
-			LaneTwo2.ForeColor = SystemColors.Control;
-			LaneTwo2.Location = new Point(385, 166);
-			LaneTwo2.Margin = new Padding(4, 0, 4, 0);
-			LaneTwo2.Name = "LaneTwo2";
-			LaneTwo2.Size = new Size(20, 138);
-			LaneTwo2.TabIndex = 40;
-			LaneTwo2.TextAlign = ContentAlignment.TopCenter;
+			GameRightLine2.BackColor = Color.White;
+			GameRightLine2.ForeColor = SystemColors.Control;
+			GameRightLine2.Location = new Point(385, 166);
+			GameRightLine2.Margin = new Padding(4, 0, 4, 0);
+			GameRightLine2.Name = "GameRightLine2";
+			GameRightLine2.Size = new Size(20, 138);
+			GameRightLine2.TabIndex = 40;
+			GameRightLine2.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneTwo1
 			// 
-			LaneTwo1.BackColor = Color.White;
-			LaneTwo1.ForeColor = SystemColors.Control;
-			LaneTwo1.Location = new Point(385, -49);
-			LaneTwo1.Margin = new Padding(4, 0, 4, 0);
-			LaneTwo1.Name = "LaneTwo1";
-			LaneTwo1.Size = new Size(20, 138);
-			LaneTwo1.TabIndex = 39;
-			LaneTwo1.TextAlign = ContentAlignment.TopCenter;
+			GameRightLine1.BackColor = Color.White;
+			GameRightLine1.ForeColor = SystemColors.Control;
+			GameRightLine1.Location = new Point(385, -49);
+			GameRightLine1.Margin = new Padding(4, 0, 4, 0);
+			GameRightLine1.Name = "GameRightLine1";
+			GameRightLine1.Size = new Size(20, 138);
+			GameRightLine1.TabIndex = 39;
+			GameRightLine1.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneOne5
 			// 
-			LaneOne5.BackColor = Color.White;
-			LaneOne5.ForeColor = SystemColors.Control;
-			LaneOne5.Location = new Point(119, 812);
-			LaneOne5.Margin = new Padding(4, 0, 4, 0);
-			LaneOne5.Name = "LaneOne5";
-			LaneOne5.Size = new Size(20, 138);
-			LaneOne5.TabIndex = 38;
-			LaneOne5.TextAlign = ContentAlignment.TopCenter;
+			GameLeftLine5.BackColor = Color.White;
+			GameLeftLine5.ForeColor = SystemColors.Control;
+			GameLeftLine5.Location = new Point(119, 812);
+			GameLeftLine5.Margin = new Padding(4, 0, 4, 0);
+			GameLeftLine5.Name = "GameLeftLine5";
+			GameLeftLine5.Size = new Size(20, 138);
+			GameLeftLine5.TabIndex = 38;
+			GameLeftLine5.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneOne4
 			// 
-			LaneOne4.BackColor = Color.White;
-			LaneOne4.ForeColor = SystemColors.Control;
-			LaneOne4.Location = new Point(119, 597);
-			LaneOne4.Margin = new Padding(4, 0, 4, 0);
-			LaneOne4.Name = "LaneOne4";
-			LaneOne4.Size = new Size(20, 138);
-			LaneOne4.TabIndex = 37;
-			LaneOne4.TextAlign = ContentAlignment.TopCenter;
+			GameLeftLine4.BackColor = Color.White;
+			GameLeftLine4.ForeColor = SystemColors.Control;
+			GameLeftLine4.Location = new Point(119, 597);
+			GameLeftLine4.Margin = new Padding(4, 0, 4, 0);
+			GameLeftLine4.Name = "GameLeftLine4";
+			GameLeftLine4.Size = new Size(20, 138);
+			GameLeftLine4.TabIndex = 37;
+			GameLeftLine4.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneOne3
 			// 
-			LaneOne3.BackColor = Color.White;
-			LaneOne3.ForeColor = SystemColors.Control;
-			LaneOne3.Location = new Point(119, 382);
-			LaneOne3.Margin = new Padding(4, 0, 4, 0);
-			LaneOne3.Name = "LaneOne3";
-			LaneOne3.Size = new Size(20, 138);
-			LaneOne3.TabIndex = 36;
-			LaneOne3.TextAlign = ContentAlignment.TopCenter;
+			GameLeftLine3.BackColor = Color.White;
+			GameLeftLine3.ForeColor = SystemColors.Control;
+			GameLeftLine3.Location = new Point(119, 382);
+			GameLeftLine3.Margin = new Padding(4, 0, 4, 0);
+			GameLeftLine3.Name = "GameLeftLine3";
+			GameLeftLine3.Size = new Size(20, 138);
+			GameLeftLine3.TabIndex = 36;
+			GameLeftLine3.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneOne2
 			// 
-			LaneOne2.BackColor = Color.White;
-			LaneOne2.ForeColor = SystemColors.Control;
-			LaneOne2.Location = new Point(119, 166);
-			LaneOne2.Margin = new Padding(4, 0, 4, 0);
-			LaneOne2.Name = "LaneOne2";
-			LaneOne2.Size = new Size(20, 138);
-			LaneOne2.TabIndex = 35;
-			LaneOne2.TextAlign = ContentAlignment.TopCenter;
+			GameLeftLine2.BackColor = Color.White;
+			GameLeftLine2.ForeColor = SystemColors.Control;
+			GameLeftLine2.Location = new Point(119, 166);
+			GameLeftLine2.Margin = new Padding(4, 0, 4, 0);
+			GameLeftLine2.Name = "GameLeftLine2";
+			GameLeftLine2.Size = new Size(20, 138);
+			GameLeftLine2.TabIndex = 35;
+			GameLeftLine2.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// LaneOne1
 			// 
-			LaneOne1.BackColor = Color.White;
-			LaneOne1.ForeColor = SystemColors.Control;
-			LaneOne1.Location = new Point(119, -49);
-			LaneOne1.Margin = new Padding(4, 0, 4, 0);
-			LaneOne1.Name = "LaneOne1";
-			LaneOne1.Size = new Size(20, 138);
-			LaneOne1.TabIndex = 34;
-			LaneOne1.TextAlign = ContentAlignment.TopCenter;
+			GameLeftLine1.BackColor = Color.White;
+			GameLeftLine1.ForeColor = SystemColors.Control;
+			GameLeftLine1.Location = new Point(119, -49);
+			GameLeftLine1.Margin = new Padding(4, 0, 4, 0);
+			GameLeftLine1.Name = "GameLeftLine1";
+			GameLeftLine1.Size = new Size(20, 138);
+			GameLeftLine1.TabIndex = 34;
+			GameLeftLine1.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// MiddleLane
 			// 
@@ -735,16 +735,16 @@
 		#endregion
 		private System.Windows.Forms.Timer timerRoad;
 		private System.Windows.Forms.Panel panelGame;
-		private System.Windows.Forms.Label LaneTwo5;
-		private System.Windows.Forms.Label LaneTwo4;
-		private System.Windows.Forms.Label LaneTwo3;
-		private System.Windows.Forms.Label LaneTwo2;
-		private System.Windows.Forms.Label LaneTwo1;
-		private System.Windows.Forms.Label LaneOne5;
-		private System.Windows.Forms.Label LaneOne4;
-		private System.Windows.Forms.Label LaneOne3;
-		private System.Windows.Forms.Label LaneOne2;
-		private System.Windows.Forms.Label LaneOne1;
+		private System.Windows.Forms.Label GameRightLine5;
+		private System.Windows.Forms.Label GameRightLine4;
+		private System.Windows.Forms.Label GameRightLine3;
+		private System.Windows.Forms.Label GameRightLine2;
+		private System.Windows.Forms.Label GameRightLine1;
+		private System.Windows.Forms.Label GameLeftLine5;
+		private System.Windows.Forms.Label GameLeftLine4;
+		private System.Windows.Forms.Label GameLeftLine3;
+		private System.Windows.Forms.Label GameLeftLine2;
+		private System.Windows.Forms.Label GameLeftLine1;
 		private System.Windows.Forms.Label MiddleLane;
 		private System.Windows.Forms.PictureBox towardCar2;
 		private System.Windows.Forms.PictureBox towardCar3;
@@ -772,16 +772,16 @@
 		private PictureBox CarMenu1;
 		private PictureBox CarMenu3;
 		private PictureBox CarMenu2;
-		private Label MenuTwoLane5;
-		private Label MenuTwoLane4;
-		private Label MenuTwoLane3;
-		private Label MenuTwoLane2;
-		private Label MenuTwoLane1;
-		private Label MenuOneLane5;
-		private Label MenuOneLane4;
-		private Label MenuOneLane3;
-		private Label MenuOneLane2;
-		private Label MenuOneLane1;
+		private Label MenuRightLine5;
+		private Label MenuRightLine4;
+		private Label MenuRightLine3;
+		private Label MenuRightLine2;
+		private Label MenuRightLine1;
+		private Label MenuLeftLine5;
+		private Label MenuLeftLine4;
+		private Label MenuLeftLine3;
+		private Label MenuLeftLine2;
+		private Label MenuLeftLine1;
 		private Label label12;
 	}
 }

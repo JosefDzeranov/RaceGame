@@ -3,36 +3,37 @@
 	public partial class RaceGame : Form
 	{
 		private static readonly Random Random = new ();
+		private Label[] _gameLines;
+		private Label[] _menuLines;
+		private PictureBox[] _towardCars;
+		private PictureBox[] _menuCars;
+		private PictureBox[] _coins;
 		
 		public RaceGame()
 		{
 			InitializeComponent();
 		}
 
-		Label[] LanesOne = new Label[5];
-		Label[] LanesTwo = new Label[5];
-		Label[] LanesMenuOne = new Label[5];
-		Label[] LanesMenuTwo = new Label[5];
 		
 		int score;
 		int coins;
 		int carSpeed = GameConstants.InitalCarSpeed;
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
-			for (int i = 0; i < LanesOne.Length; ++i)
+			foreach (var line in _gameLines)
 			{
-				MoveGameObject(LanesOne[i], carSpeed);
+				MoveGameObject(line, carSpeed);
 				if (carSpeed != 0)
+				{
 					ChangeScore(1);
-			}
-			for (int i = 0; i < LanesTwo.Length; ++i)
-			{
-				MoveGameObject(LanesTwo[i], carSpeed);
+				}
 			}
 			
-			MoveGameObject(Coin1, carSpeed);
-			MoveGameObject(Coin2, carSpeed);
-			MoveGameObject(Coin3, carSpeed);
+
+			foreach (var coin in _coins)
+			{
+				MoveGameObject(coin, carSpeed);
+			}
 			coinsCollect();
 		}
 		void coinsCollect()
@@ -59,29 +60,22 @@
 
 		private void RaceGame_Load(object sender, EventArgs e)
 		{
-			LanesOne[0] = LaneOne1;
-			LanesOne[1] = LaneOne2;
-			LanesOne[2] = LaneOne3;
-			LanesOne[3] = LaneOne4;
-			LanesOne[4] = LaneOne5;
+			_gameLines = new[]
+			{
+				GameLeftLine1, GameLeftLine2, GameLeftLine3, GameLeftLine4, GameLeftLine5, GameRightLine1,
+				GameRightLine2, GameRightLine3, GameRightLine4, GameRightLine5
+			};
 
-			LanesTwo[0] = LaneTwo1;
-			LanesTwo[1] = LaneTwo2;
-			LanesTwo[2] = LaneTwo3;
-			LanesTwo[3] = LaneTwo4;
-			LanesTwo[4] = LaneTwo5;
+			_menuLines = new[]
+			{
+				MenuLeftLine1, MenuLeftLine2, MenuLeftLine3, MenuLeftLine4, MenuLeftLine5, MenuRightLine1,
+				MenuRightLine2, MenuRightLine3, MenuRightLine4, MenuRightLine5
+			};
 
-			LanesMenuOne[0] = MenuOneLane1;
-			LanesMenuOne[1] = MenuOneLane2;
-			LanesMenuOne[2] = MenuOneLane3;
-			LanesMenuOne[3] = MenuOneLane4;
-			LanesMenuOne[4] = MenuOneLane5;
-
-			LanesMenuTwo[0] = MenuTwoLane1;
-			LanesMenuTwo[1] = MenuTwoLane2;
-			LanesMenuTwo[2] = MenuTwoLane3;
-			LanesMenuTwo[3] = MenuTwoLane4;
-			LanesMenuTwo[4] = MenuTwoLane5;
+			_towardCars = new[] { towardCar1, towardCar2, towardCar3 };
+			_menuCars = new[] { CarMenu1, CarMenu2, CarMenu3 };
+			_coins = new[] { Coin1, Coin2, Coin3 };
+			
 
 			timerRoad.Stop();
 			timerTowardCars.Stop();
@@ -123,11 +117,11 @@
 
 		private void timerTowardCars_Tick(object sender, EventArgs e)
 		{
-			MoveGameObject(towardCar1, GameConstants.TowardCarSpeeds[0]);
-
-			MoveGameObject(towardCar2, GameConstants.TowardCarSpeeds[1]);
-
-			MoveGameObject(towardCar3,  GameConstants.TowardCarSpeeds[2]);
+			foreach (var towardCar in _towardCars)
+			{
+				var index = Array.IndexOf(_towardCars, towardCar);
+				MoveGameObject(towardCar, GameConstants.TowardCarSpeeds[index]);
+			}
 
 			if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
 				GameOver();
@@ -192,17 +186,15 @@
 		}
 		private void timerMenu_Tick(object sender, EventArgs e)
 		{
-			for (int i = 0; i < LanesMenuOne.Length; ++i)
+			foreach (var menuLine in _menuLines)
 			{
-				MoveGameObject(LanesMenuOne[i], carSpeed);
+				MoveGameObject(menuLine, carSpeed);
 			}
-			for (int i = 0; i < LanesMenuTwo.Length; ++i)
+			foreach (var menuCar in _menuCars)
 			{
-				MoveGameObject(LanesMenuTwo[i], carSpeed);
+				var index = Array.IndexOf(_menuCars, menuCar);
+				MoveGameObject(menuCar, GameConstants.TowardCarSpeeds[index]);
 			}
-			MoveGameObject(CarMenu1, GameConstants.TowardCarSpeeds[0]);
-			MoveGameObject(CarMenu2 , GameConstants.TowardCarSpeeds[1]);
-			MoveGameObject(CarMenu3, GameConstants.TowardCarSpeeds[2]);
 		}
 
 		private void buttonPause_Click(object sender, EventArgs e)
