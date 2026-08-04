@@ -1,0 +1,8 @@
+﻿namespace Race;
+
+public static class GameConstants
+{
+    public static readonly int InitalCarSpeed = 2;
+    public static readonly int[] TowardCarSpeeds = {4, 2, 3};
+    public static readonly int RestartCost = 15;
+}
