@@ -19,7 +19,7 @@
 		int carSpeed = GameConstants.InitalCarSpeed;
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
-			labelScore.Text = "Score: " + score / 10;
+			//labelScore.Text = "Score: " + score / 10;
 			for (int i = 0; i < LanesOne.Length; ++i)
 			{
 				LanesOne[i].Top += carSpeed;
@@ -28,7 +28,7 @@
 					LanesOne[i].Top = -LanesOne[i].Height;
 				}
 				if (carSpeed != 0)
-					score++;
+					ChangeScore(1);
 			}
 			for (int i = 0; i < LanesTwo.Length; ++i)
 			{
@@ -60,22 +60,25 @@
 		{
 			if (mainCar.Bounds.IntersectsWith(Coin1.Bounds))
 			{
-				coins++;
-				labelCoins.Text = "Coins: " + coins;
+				//coins++;
+				//labelCoins.Text = "Coins: " + coins;
+				ChangeCoins(1);
 				Coin1.Top = -Coin1.Height;
 				Coin1.Left = Random.Next(0, 120);
 			}
 			if (mainCar.Bounds.IntersectsWith(Coin2.Bounds))
 			{
-				coins++;
-				labelCoins.Text = "Coins: " + coins;
+				//coins++;
+				//labelCoins.Text = "Coins: " + coins;
+				ChangeCoins(1);
 				Coin2.Top = -Coin2.Height;
 				Coin2.Left = Random.Next(120, 240);
 			}
 			if (mainCar.Bounds.IntersectsWith(Coin3.Bounds))
 			{
-				coins++;
-				labelCoins.Text = "Coins: " + coins;
+				//coins++;
+				//labelCoins.Text = "Coins: " + coins;
+				ChangeCoins(1);
 				Coin3.Top = -Coin3.Height;
 				Coin3.Left = Random.Next(240, 300);
 			}
@@ -201,8 +204,8 @@
 
 		private void Restart()
 		{
-			coins -= GameConstants.RestartCost;
-			labelCoins.Text = "Coins: " + coins;
+			ChangeCoins(-GameConstants.RestartCost);
+			//labelCoins.Text = "Coins: " + coins;
 			carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
@@ -215,8 +218,8 @@
 		}
 		private void StartGame()
 		{
-			score = 0;
-			coins = 0;
+			ChangeScore(-score);
+			ChangeCoins(-coins);
 			carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
@@ -303,6 +306,19 @@
 		{
 			Close();
 		}
+
+		private void ChangeScore(int diff)
+		{
+			score += diff;
+			labelScore.Text = $"Score: {score}";
+		}
+
+		private void ChangeCoins(int diff)
+		{
+			coins += diff;
+			labelCoins.Text = $"Coins: {coins}";
+		}
+		
 	}
 }
 
