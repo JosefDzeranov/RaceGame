@@ -34,27 +34,17 @@
 			{
 				MoveGameObject(coin, carSpeed);
 			}
-			coinsCollect();
+			CollectCoins();
 		}
-		void coinsCollect()
+		private void CollectCoins()
 		{
-			if (mainCar.Bounds.IntersectsWith(Coin1.Bounds))
+			foreach (var coin in _coins.Where(c => IsMainCarIntersectsWith(c.Bounds)))
 			{
 				ChangeCoins(1);
-				Coin1.Top = -Coin1.Height;
-				Coin1.Left = Random.Next(0, 120);
-			}
-			if (mainCar.Bounds.IntersectsWith(Coin2.Bounds))
-			{
-				ChangeCoins(1);
-				Coin2.Top = -Coin2.Height;
-				Coin2.Left = Random.Next(120, 240);
-			}
-			if (mainCar.Bounds.IntersectsWith(Coin3.Bounds))
-			{
-				ChangeCoins(1);
-				Coin3.Top = -Coin3.Height;
-				Coin3.Left = Random.Next(240, 300);
+				coin.Top = -coin.Height;
+				var index = Array.IndexOf(_coins, coin);
+				var left = index == 0 ? 0 : GameConstants.CoinGenerationBoundsX[index - 1];
+				coin.Left = Random.Next(left, GameConstants.CoinGenerationBoundsX[index]);
 			}
 		}
 
@@ -123,12 +113,10 @@
 				MoveGameObject(towardCar, GameConstants.TowardCarSpeeds[index]);
 			}
 
-			if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
+			if (_towardCars.Any(tc => IsMainCarIntersectsWith(tc.Bounds)))
+			{
 				GameOver();
-			if (mainCar.Bounds.IntersectsWith(towardCar2.Bounds))
-				GameOver();
-			if (mainCar.Bounds.IntersectsWith(towardCar3.Bounds))
-				GameOver();
+			}
 		}
 		private void GameOver()
 		{
@@ -267,7 +255,8 @@
 			pictureBox.Top = -pictureBox.Height;
 			pictureBox.Left = Random.Next(0, Width - pictureBox.Width);
 		}
-		
+
+		private bool IsMainCarIntersectsWith(Rectangle rectangle) => mainCar.Bounds.IntersectsWith(rectangle);
 	}
 }
 
