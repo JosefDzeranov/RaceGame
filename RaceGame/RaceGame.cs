@@ -14,6 +14,8 @@ namespace Race
 {
 	public partial class RaceGame : Form
 	{
+		private static readonly Random Random = new ();
+		
 		public RaceGame()
 		{
 			InitializeComponent();
@@ -23,7 +25,7 @@ namespace Race
 		Label[] LanesTwo = new Label[5];
 		Label[] LanesMenuOne = new Label[5];
 		Label[] LanesMenuTwo = new Label[5];
-		Random r = new Random();
+		
 		int score = 0;
 		int coins = 0;
 		int carSpeed = GameConstants.InitalCarSpeed;
@@ -50,19 +52,19 @@ namespace Race
 			if (Coin1.Top > Height)
 			{
 				Coin1.Top = -Coin1.Height;
-				Coin1.Left = r.Next(0, Width - Coin1.Width);
+				Coin1.Left = Random.Next(0, Width - Coin1.Width);
 			}
 			Coin2.Top += carSpeed;
 			if (Coin2.Top > Height)
 			{
 				Coin2.Top = -Coin2.Height;
-				Coin2.Left = r.Next(0, Width - Coin2.Width);
+				Coin2.Left = Random.Next(0, Width - Coin2.Width);
 			}
 			Coin3.Top += carSpeed;
 			if (Coin3.Top > Height)
 			{
 				Coin3.Top = -Coin3.Height;
-				Coin3.Left = r.Next(0, Width - Coin3.Width);
+				Coin3.Left = Random.Next(0, Width - Coin3.Width);
 			}
 			coinsCollect();
 		}
@@ -73,21 +75,21 @@ namespace Race
 				coins++;
 				labelCoins.Text = "Coins: " + coins;
 				Coin1.Top = -Coin1.Height;
-				Coin1.Left = r.Next(0, 120);
+				Coin1.Left = Random.Next(0, 120);
 			}
 			if (mainCar.Bounds.IntersectsWith(Coin2.Bounds))
 			{
 				coins++;
 				labelCoins.Text = "Coins: " + coins;
 				Coin2.Top = -Coin2.Height;
-				Coin2.Left = r.Next(120, 240);
+				Coin2.Left = Random.Next(120, 240);
 			}
 			if (mainCar.Bounds.IntersectsWith(Coin3.Bounds))
 			{
 				coins++;
 				labelCoins.Text = "Coins: " + coins;
 				Coin3.Top = -Coin3.Height;
-				Coin3.Left = r.Next(240, 300);
+				Coin3.Left = Random.Next(240, 300);
 			}
 		}
 
@@ -162,21 +164,21 @@ namespace Race
 			if (towardCar1.Top > Height)
 			{
 				towardCar1.Top = -towardCar1.Height;
-				towardCar1.Left = r.Next(0, Width - towardCar1.Width);
+				towardCar1.Left = Random.Next(0, Width - towardCar1.Width);
 			}
 
 			towardCar2.Top += carSpeed + GameConstants.TowardCarSpeeds[1];
 			if (towardCar2.Top > Height)
 			{
 				towardCar2.Top = -towardCar2.Height;
-				towardCar2.Left = r.Next(0, Width - towardCar2.Width);
+				towardCar2.Left = Random.Next(0, Width - towardCar2.Width);
 			}
 
 			towardCar3.Top += carSpeed + GameConstants.TowardCarSpeeds[2];
 			if (towardCar3.Top > Height)
 			{
 				towardCar3.Top = -towardCar3.Height;
-				towardCar3.Left = r.Next(0, Width - towardCar3.Width);
+				towardCar3.Left = Random.Next(0, Width - towardCar3.Width);
 			}
 
 			if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
@@ -218,11 +220,11 @@ namespace Race
 			timerRoad.Start();
 			timerTowardCars.Start();
 			towardCar1.Top = -towardCar1.Height;
-			towardCar1.Left = r.Next(0, Width - towardCar1.Width);
+			towardCar1.Left = Random.Next(0, Width - towardCar1.Width);
 			towardCar2.Top = -towardCar2.Height;
-			towardCar2.Left = r.Next(0, Width - towardCar2.Width);
+			towardCar2.Left = Random.Next(0, Width - towardCar2.Width);
 			towardCar3.Top = -towardCar3.Height;
-			towardCar3.Left = r.Next(0, Width - towardCar3.Width);
+			towardCar3.Left = Random.Next(0, Width - towardCar3.Width);
 		}
 		private void StartGame()
 		{
@@ -232,11 +234,11 @@ namespace Race
 			timerRoad.Start();
 			timerTowardCars.Start();
 			towardCar1.Top = -towardCar1.Height;
-			towardCar1.Left = r.Next(0, Width - towardCar1.Width);
+			towardCar1.Left = Random.Next(0, Width - towardCar1.Width);
 			towardCar2.Top = -towardCar2.Height;
-			towardCar2.Left = r.Next(0, Width - towardCar2.Width);
+			towardCar2.Left = Random.Next(0, Width - towardCar2.Width);
 			towardCar3.Top = -towardCar3.Height;
-			towardCar3.Left = r.Next(0, Width - towardCar3.Width);
+			towardCar3.Left = Random.Next(0, Width - towardCar3.Width);
 			panelPause.Hide();
 			panelGame.Show();
 			panelMenu.Hide();
@@ -262,19 +264,19 @@ namespace Race
 			{
 
 				CarMenu1.Top = -CarMenu1.Height;
-				CarMenu1.Left = r.Next(0, Width - CarMenu1.Width);
+				CarMenu1.Left = Random.Next(0, Width - CarMenu1.Width);
 			}
 			CarMenu2.Top += 3;
 			if (CarMenu2.Top > Height)
 			{
 				CarMenu2.Top = -CarMenu2.Height;
-				CarMenu2.Left = r.Next(0, Width - CarMenu2.Width);
+				CarMenu2.Left = Random.Next(0, Width - CarMenu2.Width);
 			}
 			CarMenu3.Top += 4;
 			if (CarMenu3.Top > Height)
 			{
 				CarMenu3.Top = -CarMenu3.Height;
-				CarMenu3.Left = r.Next(0, Width - CarMenu3.Width);
+				CarMenu3.Left = Random.Next(0, Width - CarMenu3.Width);
 			}
 		}
 
