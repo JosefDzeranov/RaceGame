@@ -23,7 +23,7 @@
 			foreach (var line in _gameLines)
 			{
 				MoveGameObject(line, _carSpeed);
-				if (_carSpeed != 0)
+				if (_carSpeed != GameConstants.MinSpeed)
 				{
 					ChangeScore(1);
 				}
@@ -73,7 +73,7 @@
 
 		private void RaceGame_KeyDown(object sender, KeyEventArgs e)
 		{
-			if (_carSpeed != 0)
+			if (_carSpeed != GameConstants.MinSpeed)
 			{
 				if (e.KeyCode == Keys.Right)
 				{
@@ -88,12 +88,12 @@
 			}
 			if (e.KeyCode == Keys.Up)
 			{
-				if (_carSpeed < 21)
+				if (_carSpeed < GameConstants.MaxSpeed)
 					_carSpeed++;
 			}
 			if (e.KeyCode == Keys.Down)
 			{
-				if (_carSpeed > 0)
+				if (_carSpeed > GameConstants.MinSpeed)
 					_carSpeed--;
 			}
 			if (e.KeyCode == Keys.Escape)
