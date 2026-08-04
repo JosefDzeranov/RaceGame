@@ -26,7 +26,7 @@ namespace Race
 		Random r = new Random();
 		int score = 0;
 		int coins = 0;
-		int carSpeed = 2;
+		int carSpeed = GameConstants.InitalCarSpeed;
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
 			labelScore.Text = "Score: " + score / 10;
@@ -158,21 +158,21 @@ namespace Race
 
 		private void timerTowardCars_Tick(object sender, EventArgs e)
 		{
-			towardCar1.Top += carSpeed + 4;
+			towardCar1.Top += carSpeed + GameConstants.TowardCarSpeeds[0];
 			if (towardCar1.Top > Height)
 			{
 				towardCar1.Top = -towardCar1.Height;
 				towardCar1.Left = r.Next(0, Width - towardCar1.Width);
 			}
 
-			towardCar2.Top += carSpeed + 2;
+			towardCar2.Top += carSpeed + GameConstants.TowardCarSpeeds[1];
 			if (towardCar2.Top > Height)
 			{
 				towardCar2.Top = -towardCar2.Height;
 				towardCar2.Left = r.Next(0, Width - towardCar2.Width);
 			}
 
-			towardCar3.Top += carSpeed + 3;
+			towardCar3.Top += carSpeed + GameConstants.TowardCarSpeeds[2];
 			if (towardCar3.Top > Height)
 			{
 				towardCar3.Top = -towardCar3.Height;
@@ -190,7 +190,7 @@ namespace Race
 		{
 			timerRoad.Stop();
 			timerTowardCars.Stop();
-			if (coins < 15)
+			if (coins < GameConstants.RestartCost)
 			{
 				DialogResult dd = MessageBox.Show("Game Over!", "Приехали!");
 				panelPause.Show();
@@ -198,7 +198,7 @@ namespace Race
 			}
 			else
 			{
-				DialogResult dr = MessageBox.Show("Продолжить? (-15 coins)", "Приехали!",
+				DialogResult dr = MessageBox.Show($"Продолжить? (-{GameConstants.RestartCost} coins)", "Приехали!",
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 				if (dr == DialogResult.Yes)
 					Restart();
@@ -212,9 +212,9 @@ namespace Race
 
 		private void Restart()
 		{
-			coins -= 15;
+			coins -= GameConstants.RestartCost;
 			labelCoins.Text = "Coins: " + coins;
-			carSpeed = 2;
+			carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
 			towardCar1.Top = -towardCar1.Height;
@@ -228,7 +228,7 @@ namespace Race
 		{
 			score = 0;
 			coins = 0;
-			carSpeed = 2;
+			carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
 			towardCar1.Top = -towardCar1.Height;
