@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Security.AccessControl;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace Race
+﻿namespace Race
 {
 	public partial class RaceGame : Form
 	{
@@ -26,8 +14,8 @@ namespace Race
 		Label[] LanesMenuOne = new Label[5];
 		Label[] LanesMenuTwo = new Label[5];
 		
-		int score = 0;
-		int coins = 0;
+		int score;
+		int coins;
 		int carSpeed = GameConstants.InitalCarSpeed;
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
@@ -130,7 +118,6 @@ namespace Race
 			{
 				if (e.KeyCode == Keys.Right)
 				{
-					//380
 					if (mainCar.Right < 500)
 						mainCar.Left += 9;
 				}
@@ -314,7 +301,7 @@ namespace Race
 
 		private void buttonMenuExit_Click(object sender, EventArgs e)
 		{
-			this.Close();
+			Close();
 		}
 	}
 }
