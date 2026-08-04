@@ -19,65 +19,38 @@
 		int carSpeed = GameConstants.InitalCarSpeed;
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
-			//labelScore.Text = "Score: " + score / 10;
 			for (int i = 0; i < LanesOne.Length; ++i)
 			{
-				LanesOne[i].Top += carSpeed;
-				if (LanesOne[i].Top >= Height)
-				{
-					LanesOne[i].Top = -LanesOne[i].Height;
-				}
+				MoveGameObject(LanesOne[i], carSpeed);
 				if (carSpeed != 0)
 					ChangeScore(1);
 			}
 			for (int i = 0; i < LanesTwo.Length; ++i)
 			{
-				LanesTwo[i].Top += carSpeed;
-				if (LanesTwo[i].Top >= Height)
-					LanesTwo[i].Top = -LanesTwo[i].Height;
+				MoveGameObject(LanesTwo[i], carSpeed);
 			}
-			Coin1.Top += carSpeed;
-			if (Coin1.Top > Height)
-			{
-				Coin1.Top = -Coin1.Height;
-				Coin1.Left = Random.Next(0, Width - Coin1.Width);
-			}
-			Coin2.Top += carSpeed;
-			if (Coin2.Top > Height)
-			{
-				Coin2.Top = -Coin2.Height;
-				Coin2.Left = Random.Next(0, Width - Coin2.Width);
-			}
-			Coin3.Top += carSpeed;
-			if (Coin3.Top > Height)
-			{
-				Coin3.Top = -Coin3.Height;
-				Coin3.Left = Random.Next(0, Width - Coin3.Width);
-			}
+			
+			MoveGameObject(Coin1, carSpeed);
+			MoveGameObject(Coin2, carSpeed);
+			MoveGameObject(Coin3, carSpeed);
 			coinsCollect();
 		}
 		void coinsCollect()
 		{
 			if (mainCar.Bounds.IntersectsWith(Coin1.Bounds))
 			{
-				//coins++;
-				//labelCoins.Text = "Coins: " + coins;
 				ChangeCoins(1);
 				Coin1.Top = -Coin1.Height;
 				Coin1.Left = Random.Next(0, 120);
 			}
 			if (mainCar.Bounds.IntersectsWith(Coin2.Bounds))
 			{
-				//coins++;
-				//labelCoins.Text = "Coins: " + coins;
 				ChangeCoins(1);
 				Coin2.Top = -Coin2.Height;
 				Coin2.Left = Random.Next(120, 240);
 			}
 			if (mainCar.Bounds.IntersectsWith(Coin3.Bounds))
 			{
-				//coins++;
-				//labelCoins.Text = "Coins: " + coins;
 				ChangeCoins(1);
 				Coin3.Top = -Coin3.Height;
 				Coin3.Left = Random.Next(240, 300);
@@ -150,26 +123,11 @@
 
 		private void timerTowardCars_Tick(object sender, EventArgs e)
 		{
-			towardCar1.Top += carSpeed + GameConstants.TowardCarSpeeds[0];
-			if (towardCar1.Top > Height)
-			{
-				towardCar1.Top = -towardCar1.Height;
-				towardCar1.Left = Random.Next(0, Width - towardCar1.Width);
-			}
+			MoveGameObject(towardCar1, GameConstants.TowardCarSpeeds[0]);
 
-			towardCar2.Top += carSpeed + GameConstants.TowardCarSpeeds[1];
-			if (towardCar2.Top > Height)
-			{
-				towardCar2.Top = -towardCar2.Height;
-				towardCar2.Left = Random.Next(0, Width - towardCar2.Width);
-			}
+			MoveGameObject(towardCar2, GameConstants.TowardCarSpeeds[1]);
 
-			towardCar3.Top += carSpeed + GameConstants.TowardCarSpeeds[2];
-			if (towardCar3.Top > Height)
-			{
-				towardCar3.Top = -towardCar3.Height;
-				towardCar3.Left = Random.Next(0, Width - towardCar3.Width);
-			}
+			MoveGameObject(towardCar3,  GameConstants.TowardCarSpeeds[2]);
 
 			if (mainCar.Bounds.IntersectsWith(towardCar1.Bounds))
 				GameOver();
@@ -205,7 +163,6 @@
 		private void Restart()
 		{
 			ChangeCoins(-GameConstants.RestartCost);
-			//labelCoins.Text = "Coins: " + coins;
 			carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
@@ -237,37 +194,15 @@
 		{
 			for (int i = 0; i < LanesMenuOne.Length; ++i)
 			{
-				LanesMenuOne[i].Top += carSpeed;
-				if (LanesMenuOne[i].Top >= Height)
-				{
-					LanesMenuOne[i].Top = -LanesMenuOne[i].Height;
-				}
+				MoveGameObject(LanesMenuOne[i], carSpeed);
 			}
 			for (int i = 0; i < LanesMenuTwo.Length; ++i)
 			{
-				LanesMenuTwo[i].Top += carSpeed;
-				if (LanesMenuTwo[i].Top >= Height)
-					LanesMenuTwo[i].Top = -LanesMenuTwo[i].Height;
+				MoveGameObject(LanesMenuTwo[i], carSpeed);
 			}
-			CarMenu1.Top += 5;
-			if (CarMenu1.Top > Height)
-			{
-
-				CarMenu1.Top = -CarMenu1.Height;
-				CarMenu1.Left = Random.Next(0, Width - CarMenu1.Width);
-			}
-			CarMenu2.Top += 3;
-			if (CarMenu2.Top > Height)
-			{
-				CarMenu2.Top = -CarMenu2.Height;
-				CarMenu2.Left = Random.Next(0, Width - CarMenu2.Width);
-			}
-			CarMenu3.Top += 4;
-			if (CarMenu3.Top > Height)
-			{
-				CarMenu3.Top = -CarMenu3.Height;
-				CarMenu3.Left = Random.Next(0, Width - CarMenu3.Width);
-			}
+			MoveGameObject(CarMenu1, GameConstants.TowardCarSpeeds[0]);
+			MoveGameObject(CarMenu2 , GameConstants.TowardCarSpeeds[1]);
+			MoveGameObject(CarMenu3, GameConstants.TowardCarSpeeds[2]);
 		}
 
 		private void buttonPause_Click(object sender, EventArgs e)
@@ -317,6 +252,28 @@
 		{
 			coins += diff;
 			labelCoins.Text = $"Coins: {coins}";
+		}
+
+		private void MoveGameObject(Label gameObject, int diffY)
+		{
+			gameObject.Top += diffY;
+
+			if (gameObject.Top <= Height)
+			{
+				return;
+			}
+			
+			gameObject.Top = -gameObject.Height;
+		}
+
+		private void MoveGameObject(PictureBox pictureBox, int diffY)
+		{
+			pictureBox.Top += diffY;
+			
+			if (pictureBox.Top <= Height) return;
+			
+			pictureBox.Top = -pictureBox.Height;
+			pictureBox.Left = Random.Next(0, Width - pictureBox.Width);
 		}
 		
 	}
