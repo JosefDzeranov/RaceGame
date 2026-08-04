@@ -8,31 +8,30 @@
 		private PictureBox[] _towardCars;
 		private PictureBox[] _menuCars;
 		private PictureBox[] _coins;
+
+		private int _score;
+		private int _coinsCount;
+		private int _carSpeed = GameConstants.InitalCarSpeed;
 		
 		public RaceGame()
 		{
 			InitializeComponent();
 		}
-
 		
-		int score;
-		int coins;
-		int carSpeed = GameConstants.InitalCarSpeed;
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
 			foreach (var line in _gameLines)
 			{
-				MoveGameObject(line, carSpeed);
-				if (carSpeed != 0)
+				MoveGameObject(line, _carSpeed);
+				if (_carSpeed != 0)
 				{
 					ChangeScore(1);
 				}
 			}
 			
-
 			foreach (var coin in _coins)
 			{
-				MoveGameObject(coin, carSpeed);
+				MoveGameObject(coin, _carSpeed);
 			}
 			CollectCoins();
 		}
@@ -74,7 +73,7 @@
 
 		private void RaceGame_KeyDown(object sender, KeyEventArgs e)
 		{
-			if (carSpeed != 0)
+			if (_carSpeed != 0)
 			{
 				if (e.KeyCode == Keys.Right)
 				{
@@ -89,13 +88,13 @@
 			}
 			if (e.KeyCode == Keys.Up)
 			{
-				if (carSpeed < 21)
-					carSpeed++;
+				if (_carSpeed < 21)
+					_carSpeed++;
 			}
 			if (e.KeyCode == Keys.Down)
 			{
-				if (carSpeed > 0)
-					carSpeed--;
+				if (_carSpeed > 0)
+					_carSpeed--;
 			}
 			if (e.KeyCode == Keys.Escape)
 			{
@@ -122,7 +121,7 @@
 		{
 			timerRoad.Stop();
 			timerTowardCars.Stop();
-			if (coins < GameConstants.RestartCost)
+			if (_coinsCount < GameConstants.RestartCost)
 			{
 				DialogResult dd = MessageBox.Show("Game Over!", "Приехали!");
 				panelPause.Show();
@@ -145,7 +144,7 @@
 		private void Restart()
 		{
 			ChangeCoins(-GameConstants.RestartCost);
-			carSpeed = GameConstants.InitalCarSpeed;
+			_carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
 			towardCar1.Top = -towardCar1.Height;
@@ -157,9 +156,9 @@
 		}
 		private void StartGame()
 		{
-			ChangeScore(-score);
-			ChangeCoins(-coins);
-			carSpeed = GameConstants.InitalCarSpeed;
+			ChangeScore(-_score);
+			ChangeCoins(-_coinsCount);
+			_carSpeed = GameConstants.InitalCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
 			towardCar1.Top = -towardCar1.Height;
@@ -176,7 +175,7 @@
 		{
 			foreach (var menuLine in _menuLines)
 			{
-				MoveGameObject(menuLine, carSpeed);
+				MoveGameObject(menuLine, _carSpeed);
 			}
 			foreach (var menuCar in _menuCars)
 			{
@@ -224,14 +223,14 @@
 
 		private void ChangeScore(int diff)
 		{
-			score += diff;
-			labelScore.Text = $"Score: {score}";
+			_score += diff;
+			labelScore.Text = $"Score: {_score}";
 		}
 
 		private void ChangeCoins(int diff)
 		{
-			coins += diff;
-			labelCoins.Text = $"Coins: {coins}";
+			_coinsCount += diff;
+			labelCoins.Text = $"Coins: {_coinsCount}";
 		}
 
 		private void MoveGameObject(Label gameObject, int diffY)
