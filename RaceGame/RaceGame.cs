@@ -11,7 +11,7 @@
 
 		private int _score;
 		private int _coinsCount;
-		private int _carSpeed = GameConstants.InitalCarSpeed;
+		private int _carSpeed = GameConstants.InitialCarSpeed;
 
 		public RaceGame()
 		{
@@ -150,7 +150,7 @@
 
 		private void ProcessGameStart()
 		{
-			_carSpeed = GameConstants.InitalCarSpeed;
+			_carSpeed = GameConstants.InitialCarSpeed;
 			timerRoad.Start();
 			timerTowardCars.Start();
 
