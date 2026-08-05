@@ -2,9 +2,9 @@
 {
 	public partial class RaceGame : Form
 	{
-		private static readonly Random Random = new ();
+		private static readonly Random Random = new();
 		private Label[] _gameLines = new Label[1];
-		private Label[] _menuLines =  new Label[1];
+		private Label[] _menuLines = new Label[1];
 		private PictureBox[] _towardCars = new PictureBox[1];
 		private PictureBox[] _menuCars = new PictureBox[1];
 		private PictureBox[] _coins = new PictureBox[1];
@@ -12,12 +12,12 @@
 		private int _score;
 		private int _coinsCount;
 		private int _carSpeed = GameConstants.InitalCarSpeed;
-		
+
 		public RaceGame()
 		{
 			InitializeComponent();
 		}
-		
+
 		private void timerRoad_Tick(object sender, EventArgs e)
 		{
 			foreach (var line in _gameLines)
@@ -28,13 +28,15 @@
 					ChangeScore(1);
 				}
 			}
-			
+
 			foreach (var coin in _coins)
 			{
 				MoveGameObject(coin, _carSpeed);
 			}
+
 			CollectCoins();
 		}
+
 		private void CollectCoins()
 		{
 			foreach (var coin in _coins.Where(c => IsMainCarIntersectsWith(c.Bounds)))
@@ -64,7 +66,7 @@
 			_towardCars = new[] { towardCar1, towardCar2, towardCar3 };
 			_menuCars = new[] { CarMenu1, CarMenu2, CarMenu3 };
 			_coins = new[] { Coin1, Coin2, Coin3 };
-			
+
 
 			timerRoad.Stop();
 			timerTowardCars.Stop();
@@ -80,22 +82,26 @@
 					if (mainCar.Right < 500)
 						mainCar.Left += 9;
 				}
+
 				if (e.KeyCode == Keys.Left)
 				{
 					if (mainCar.Left > 0)
 						mainCar.Left -= 9;
 				}
 			}
+
 			if (e.KeyCode == Keys.Up)
 			{
 				if (_carSpeed < GameConstants.MaxSpeed)
 					_carSpeed++;
 			}
+
 			if (e.KeyCode == Keys.Down)
 			{
 				if (_carSpeed > GameConstants.MinSpeed)
 					_carSpeed--;
 			}
+
 			if (e.KeyCode == Keys.Escape)
 			{
 				timerRoad.Enabled = false;
@@ -117,6 +123,7 @@
 				GameOver();
 			}
 		}
+
 		private void GameOver()
 		{
 			timerRoad.Stop();
@@ -133,46 +140,45 @@
 				panelMenu.Show();
 				return;
 			}
-			
+
 			Restart();
 		}
 
 		private void Restart()
 		{
 			ChangeCoins(-GameConstants.RestartCost);
-			_carSpeed = GameConstants.InitalCarSpeed;
-			timerRoad.Start();
-			timerTowardCars.Start();
-			towardCar1.Top = -towardCar1.Height;
-			towardCar1.Left = Random.Next(0, Width - towardCar1.Width);
-			towardCar2.Top = -towardCar2.Height;
-			towardCar2.Left = Random.Next(0, Width - towardCar2.Width);
-			towardCar3.Top = -towardCar3.Height;
-			towardCar3.Left = Random.Next(0, Width - towardCar3.Width);
+			ProcessGameStart();
 		}
+
 		private void StartGame()
 		{
 			ChangeScore(-_score);
 			ChangeCoins(-_coinsCount);
-			_carSpeed = GameConstants.InitalCarSpeed;
-			timerRoad.Start();
-			timerTowardCars.Start();
-			towardCar1.Top = -towardCar1.Height;
-			towardCar1.Left = Random.Next(0, Width - towardCar1.Width);
-			towardCar2.Top = -towardCar2.Height;
-			towardCar2.Left = Random.Next(0, Width - towardCar2.Width);
-			towardCar3.Top = -towardCar3.Height;
-			towardCar3.Left = Random.Next(0, Width - towardCar3.Width);
+			ProcessGameStart();
 			panelPause.Hide();
 			panelGame.Show();
 			panelMenu.Hide();
 		}
+
+		private void ProcessGameStart()
+		{
+			_carSpeed = GameConstants.InitalCarSpeed;
+			timerRoad.Start();
+			timerTowardCars.Start();
+
+			foreach (var towardCar in _towardCars)
+			{
+				GenerateTowardCar(towardCar);
+			}
+		}
+
 		private void timerMenu_Tick(object sender, EventArgs e)
 		{
 			foreach (var menuLine in _menuLines)
 			{
 				MoveGameObject(menuLine, _carSpeed);
 			}
+
 			foreach (var menuCar in _menuCars)
 			{
 				var index = Array.IndexOf(_menuCars, menuCar);
@@ -237,21 +243,27 @@
 			{
 				return;
 			}
-			
+
 			gameObject.Top = -gameObject.Height;
 		}
 
 		private void MoveGameObject(PictureBox pictureBox, int diffY)
 		{
 			pictureBox.Top += diffY;
-			
+
 			if (pictureBox.Top <= Height) return;
 			
-			pictureBox.Top = -pictureBox.Height;
-			pictureBox.Left = Random.Next(0, Width - pictureBox.Width);
+			GenerateTowardCar(pictureBox);
 		}
 
 		private bool IsMainCarIntersectsWith(Rectangle rectangle) => mainCar.Bounds.IntersectsWith(rectangle);
+
+		private void GenerateTowardCar(PictureBox car)
+		{
+			car.Top = -car.Height;
+			car.Left = Random.Next(0, Width - car.Width);
+		}
 	}
+
 }
 
