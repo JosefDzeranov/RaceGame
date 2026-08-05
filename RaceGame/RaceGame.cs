@@ -75,38 +75,25 @@
 
 		private void RaceGame_KeyDown(object sender, KeyEventArgs e)
 		{
-			if (_carSpeed != GameConstants.MinSpeed)
+			switch (e.KeyCode)
 			{
-				if (e.KeyCode == Keys.Right)
-				{
-					if (mainCar.Right < 500)
-						mainCar.Left += 9;
-				}
-
-				if (e.KeyCode == Keys.Left)
-				{
-					if (mainCar.Left > 0)
-						mainCar.Left -= 9;
-				}
-			}
-
-			if (e.KeyCode == Keys.Up)
-			{
-				if (_carSpeed < GameConstants.MaxSpeed)
-					_carSpeed++;
-			}
-
-			if (e.KeyCode == Keys.Down)
-			{
-				if (_carSpeed > GameConstants.MinSpeed)
-					_carSpeed--;
-			}
-
-			if (e.KeyCode == Keys.Escape)
-			{
-				timerRoad.Enabled = false;
-				timerTowardCars.Enabled = false;
-				panelPause.Show();
+				case Keys.Right:
+					MoveCarRight();
+					break;
+				case Keys.Left:
+					MoveCarLeft();
+					break;
+				case Keys.Up:
+					IncreaseSpeed();
+					break;
+				case Keys.Down:
+					DecreaseSpeed();
+					break;
+				case Keys.Escape:
+					timerRoad.Enabled = false;
+					timerTowardCars.Enabled = false;
+					panelPause.Show();
+					break;
 			}
 		}
 
@@ -263,7 +250,56 @@
 			car.Top = -car.Height;
 			car.Left = Random.Next(0, Width - car.Width);
 		}
+
+		private void IncreaseSpeed()
+		{
+			if (_carSpeed == GameConstants.MaxSpeed)
+			{
+				return;
+			}
+
+			_carSpeed++;
+		}
+
+		private void DecreaseSpeed()
+		{
+			if (_carSpeed == GameConstants.MinSpeed)
+			{
+				return;
+			}
+			
+			_carSpeed--;
+		}
+
+		private void MoveCar(int diffX)
+		{
+			if (_carSpeed == GameConstants.MinSpeed)
+			{
+				return;
+			}
+			
+			if (diffX < 0)
+			{
+				mainCar.Left += diffX;
+				if (mainCar.Left < 0)
+				{
+					mainCar.Left = 0;
+				}
+
+				return;
+			}
+			
+			mainCar.Left += diffX;
+			if (mainCar.Left + mainCar.Width > Width)
+			{
+				mainCar.Left = Width - mainCar.Width;
+			}
+		}
+		
+		private void MoveCarLeft() => MoveCar(-GameConstants.SideStep);
+		private void MoveCarRight() => MoveCar(GameConstants.SideStep);
 	}
+	
 
 }
 
