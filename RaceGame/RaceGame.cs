@@ -3,11 +3,11 @@
 	public partial class RaceGame : Form
 	{
 		private static readonly Random Random = new ();
-		private Label[] _gameLines;
-		private Label[] _menuLines;
-		private PictureBox[] _towardCars;
-		private PictureBox[] _menuCars;
-		private PictureBox[] _coins;
+		private Label[] _gameLines = new Label[1];
+		private Label[] _menuLines =  new Label[1];
+		private PictureBox[] _towardCars = new PictureBox[1];
+		private PictureBox[] _menuCars = new PictureBox[1];
+		private PictureBox[] _coins = new PictureBox[1];
 
 		private int _score;
 		private int _coinsCount;
