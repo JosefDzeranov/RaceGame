@@ -121,24 +121,20 @@
 		{
 			timerRoad.Stop();
 			timerTowardCars.Stop();
-			if (_coinsCount < GameConstants.RestartCost)
+
+			var message = _coinsCount < GameConstants.RestartCost
+				? "Game Over!"
+				: $"Продолжить? (-{GameConstants.RestartCost} coins)";
+			var buttons = _coinsCount < GameConstants.RestartCost ? MessageBoxButtons.OK : MessageBoxButtons.YesNo;
+
+			if (MessageBox.Show(message, "Приехали!", buttons) != DialogResult.Yes)
 			{
-				DialogResult dd = MessageBox.Show("Game Over!", "Приехали!");
 				panelPause.Show();
 				panelMenu.Show();
+				return;
 			}
-			else
-			{
-				DialogResult dr = MessageBox.Show($"Продолжить? (-{GameConstants.RestartCost} coins)", "Приехали!",
-				MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-				if (dr == DialogResult.Yes)
-					Restart();
-				else if (dr == DialogResult.No)
-				{
-					panelPause.Show();
-					panelMenu.Show();
-				}
-			}
+			
+			Restart();
 		}
 
 		private void Restart()
