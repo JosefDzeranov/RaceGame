@@ -23,15 +23,16 @@
 			foreach (var line in _gameLines)
 			{
 				MoveGameObject(line, _carSpeed);
-				if (_carSpeed != GameConstants.MinSpeed)
-				{
-					ChangeScore(1);
-				}
 			}
 
 			foreach (var coin in _coins)
 			{
 				MoveGameObject(coin, _carSpeed);
+			}
+			
+			if (_carSpeed != GameConstants.MinSpeed)
+			{
+				ChangeScore(1);
 			}
 
 			CollectCoins();
