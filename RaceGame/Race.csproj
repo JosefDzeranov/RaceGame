@@ -20,6 +20,9 @@
     <None Remove="Resources\towardsCar3.png" />
     <None Remove="Resources\towardsCar4.png" />
     <None Remove="Resources\towardsCar5.jpg" />
+    <None Update="help.chm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup>

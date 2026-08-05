@@ -196,7 +196,7 @@
 
 		private void buttonHelp_Click(object sender, EventArgs e)
 		{
-			Help.ShowHelp(this, @"C:\Users\khha4\Race\help.chm", HelpNavigator.TableOfContents);
+			Help.ShowHelp(this, Path.Combine(Application.StartupPath, "help.chm"), HelpNavigator.TableOfContents);
 		}
 
 		private void buttonStart_Click(object sender, EventArgs e)
