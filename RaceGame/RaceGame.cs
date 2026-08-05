@@ -237,7 +237,7 @@
 
 		private void MoveGameObject(PictureBox pictureBox, int diffY)
 		{
-			pictureBox.Top += diffY;
+			pictureBox.Top += diffY + _carSpeed;
 
 			if (pictureBox.Top <= Height) return;
 			
